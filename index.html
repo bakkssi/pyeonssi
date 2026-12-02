@@ -87,6 +87,7 @@ section{max-width:1120px;margin:0 auto 40px}
 .tag{font-family:var(--f-point);font-weight:400;font-size:9px;border-radius:5px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag.closed{background:var(--p4);color:var(--p2)}
 .tag.holiday{background:var(--p3);color:#9e3060}
+.tag.open{background:#e6f6ee;color:#3d8a63}
 .cal-detail{margin-top:14px;padding:12px 16px;border:1.5px dashed var(--p3);border-radius:12px;background:#fffafc;font-size:13px;color:#a8798f}
 .cal-detail b{font-family:var(--f-point);font-weight:400;color:var(--p2);font-size:15px;margin-right:8px}
 .cal-detail .tag{display:inline-block;font-size:12px;padding:3px 9px;margin:2px 4px 2px 0}
@@ -292,8 +293,10 @@ html body .fl .req,html body .warn,html body .total small,html body .chip,html b
   .day-cell .tag{flex:none;width:7px;height:7px;padding:0;border-radius:50%;font-size:0;line-height:0}
   .day-cell .tag.closed{background:var(--p1)}
   .day-cell .tag.holiday{background:#9e3060}
+  .day-cell .tag.open{background:#5bbf8f}
   .legend-item:nth-child(1) .legend-dot{background:var(--p1) !important;border:0 !important;border-radius:50%}
   .legend-item:nth-child(2) .legend-dot{background:#9e3060 !important;border:0 !important;border-radius:50%}
+  .legend-item:nth-child(3) .legend-dot{background:#5bbf8f !important;border:0 !important;border-radius:50%}
 }
 @media(max-width:560px){
   .card-top{padding:20px 18px 14px}
@@ -633,7 +636,7 @@ const CONFIG = {
     footer: '편씨 디자인 스튜디오',
     // 하루: {date:'2026-11-19', name:'작업불가', type:'holiday'}
     // 기간: {from:'2026-11-26', to:'2026-11-27', name:'작업불가', type:'holiday'}
-    // type: closed(마감) / holiday(작업불가)
+    // type: closed(마감) / holiday(작업불가) / open(작업 가능)
     events: [
       {date:'2026-11-15', name:'마감', type:'closed'},
       {date:'2026-11-19', name:'작업불가', type:'holiday'},
@@ -772,7 +775,8 @@ document.querySelectorAll('.star-divider').forEach(el => { el.innerHTML = starHT
 const C = CONFIG.calendar;
 const TYPES = {
   closed:  {label:'마감',     dot:'background:#fce8f2;border:1px solid #f5c6dc'},
-  holiday: {label:'작업불가', dot:'background:#f5c6dc'}
+  holiday: {label:'작업불가', dot:'background:#f5c6dc'},
+  open:    {label:'작업 가능', dot:'background:#e6f6ee;border:1px solid #b5e3cb'}
 };
 const pad = n => String(n).padStart(2, '0');
 const mk = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
