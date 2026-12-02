@@ -12,7 +12,7 @@
   /* ---------- 상세페이지(index.html) 버전 ----------
      index.html을 고쳐서 올릴 때마다 이 숫자만 1씩 올리면, 아트머그 편집기를 건드리지 않아도
      방문자 브라우저가 예전 상세페이지 대신 새 상세페이지를 불러와요. */
-  var DETAIL_VER = 28;
+  var DETAIL_VER = 29;
   (function () {
     var f = doc.getElementById('my-frame') || doc.querySelector('iframe[src*="bakkssi.github.io/pyeonssi"]');
     if (!f) return;

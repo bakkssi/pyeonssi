@@ -195,7 +195,7 @@ input[type=checkbox]:checked::after{opacity:1}
         <h3>사용 방법</h3>
         <div class="hint">
           · <b>홈</b> : 머리말 제목, STATUS(접수중 등), 한마디, 작업 문답<br>
-          · <b>일정</b> : 마감 캘린더에 표시할 마감일 · 작업불가일 · 작업 가능일<br>
+          · <b>일정</b> : 마감 캘린더에 표시할 마감일 · 작업불가일<br>
           · <b>항목</b> : 신청 디자인 항목 이름 · 가격 · 항목을 누르면 열리는 양식 칸<br>
           · <b>작업물</b> : 포트폴리오 이미지 추가 · 삭제<br>
           고친 뒤 오른쪽 위 <b>GitHub에 저장</b>을 누르면 한 번에 올라가요. 1~2분 뒤 상세페이지에 반영돼요.
@@ -232,11 +232,11 @@ input[type=checkbox]:checked::after{opacity:1}
         <div class="r r-ev" style="background:var(--p5)">
           <input type="date" id="ev-from" title="시작일">
           <input type="date" id="ev-to" title="끝나는 날 (하루면 비워두세요)">
-          <input type="text" id="ev-name" placeholder="표시할 이름 (예: 작업불가, 접수 마감, 작업 가능)">
-          <select id="ev-type"><option value="holiday">작업불가</option><option value="closed">마감</option><option value="open">작업 가능</option></select>
+          <input type="text" id="ev-name" placeholder="표시할 이름 (예: 작업불가, 접수 마감)">
+          <select id="ev-type"><option value="holiday">작업불가</option><option value="closed">마감</option></select>
           <button class="ib" id="ev-add" type="button" title="추가">+</button>
         </div>
-        <div class="hint" style="margin-top:6px">하루짜리 일정은 끝나는 날을 비워두세요. 작업불가일은 신청서에서 날짜를 고를 때 경고로도 쓰여요. 작업 가능일은 달력에 연두색으로 표시돼요.</div>
+        <div class="hint" style="margin-top:6px">하루짜리 일정은 끝나는 날을 비워두세요. 작업불가일은 신청서에서 날짜를 고를 때 경고로도 쓰여요. 마감 · 작업불가가 없는 오늘 이후 날짜는 상세페이지 달력에 자동으로 '작업 가능'으로 표시돼요.</div>
       </div>
       <div class="sec">
         <h3>등록된 일정</h3>
@@ -344,9 +344,6 @@ const DEFAULT_HOME = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad = n => String(n).padStart(2, '0');
-/* 일정 종류 : holiday(작업불가) / closed(마감) / open(작업 가능) */
-const EV_NAME = {holiday: '작업불가', closed: '마감', open: '작업 가능'};
-const evType = t => EV_NAME[t] ? t : 'holiday';
 const now = new Date();
 const todayKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
@@ -419,7 +416,7 @@ async function settingsFromIndex() {
     const F = C.form || {};
     return {
       home: Object.assign({}, DEFAULT_HOME, C.home || {}),
-      events: (C.calendar && C.calendar.events || []).map(e => ({from: e.from || e.date || '', to: e.to && e.to !== (e.from || e.date) ? e.to : '', name: e.name || '', type: evType(e.type)})),
+      events: (C.calendar && C.calendar.events || []).map(e => ({from: e.from || e.date || '', to: e.to && e.to !== (e.from || e.date) ? e.to : '', name: e.name || '', type: e.type === 'closed' ? 'closed' : 'holiday'})),
       items: (F.items || []).map(n => ({name: n, price: String((F.prices || {})[n] ?? ''), fields: ((F.forms || {})[n] || []).map(f => Object.assign({}, f)),
         options: ((F.options || {})[n] || []).map(o => ({name: o.n || o.name || '', price: o.p ?? o.price ?? '', kind: o.kind || ''}))}))
     };
@@ -431,7 +428,7 @@ function normSettings(s) {
   home.qna = (home.qna || []).map(x => [x[0] || '', x[1] || '']);
   return {
     home,
-    events: (s.events || []).map(e => ({from: e.from || e.date || '', to: e.to || '', name: e.name || '', type: evType(e.type)})),
+    events: (s.events || []).map(e => ({from: e.from || e.date || '', to: e.to || '', name: e.name || '', type: e.type === 'closed' ? 'closed' : 'holiday'})),
     items: (s.items || []).map(i => ({id: ++uid, name: i.name || '', price: i.price == null ? '' : String(i.price),
       options: (i.options || []).map(o => ({name: o.name || o.n || '', price: String(o.price ?? o.p ?? ''), kind: KINDS[o.kind] ? o.kind : ''})),
       fields: (i.fields || []).map(f => ({k: f.k || '', t: FIELD_TYPES[f.t] ? f.t : 'text', ph: f.ph || '', opts: (f.opts || []).join(', ')}))}))
@@ -512,7 +509,7 @@ $('qna').addEventListener('click', e => {
 $('qna-add').onclick = () => { S.home.qna.push(['', '']); markDirty(); renderHome(); };
 
 /* =====================================================================
-   일정 (마감 · 작업불가 · 작업 가능)
+   일정 (마감 · 작업불가)
    ===================================================================== */
 const evEnd = e => e.to || e.from;
 function renderEvents() {
@@ -524,7 +521,7 @@ function renderEvents() {
       <input type="date" data-k="from" value="${esc(e.from)}">
       <input type="date" data-k="to" value="${esc(e.to)}" title="하루면 비워두세요">
       <input type="text" data-k="name" value="${esc(e.name)}" placeholder="이름">
-      <select data-k="type"><option value="holiday" ${e.type === 'holiday' ? 'selected' : ''}>작업불가</option><option value="closed" ${e.type === 'closed' ? 'selected' : ''}>마감</option><option value="open" ${e.type === 'open' ? 'selected' : ''}>작업 가능</option></select>
+      <select data-k="type"><option value="holiday" ${e.type === 'holiday' ? 'selected' : ''}>작업불가</option><option value="closed" ${e.type === 'closed' ? 'selected' : ''}>마감</option></select>
       <button class="ib del" type="button" title="삭제">−</button>
     </div>`).join('') || '<div class="empty">등록된 일정이 없어요</div>';
 }
@@ -545,7 +542,7 @@ $('evs').addEventListener('click', e => {
 });
 $('ev-add').onclick = () => {
   const from = $('ev-from').value, to = $('ev-to').value, type = $('ev-type').value;
-  const name = $('ev-name').value.trim() || EV_NAME[type];
+  const name = $('ev-name').value.trim() || (type === 'closed' ? '마감' : '작업불가');
   if (!from) { setMsg('시작일을 골라 주세요.', true); $('ev-from').focus(); return; }
   if (to && to < from) { setMsg('끝나는 날이 시작일보다 빨라요.', true); return; }
   S.events.push({from, to: to === from ? '' : to, name, type});
@@ -687,7 +684,7 @@ function settingsOut() {
       })});
   });
   const home = Object.assign({}, S.home, {qna: S.home.qna.filter(([q, a]) => q.trim() || a.trim())});
-  const events = S.events.filter(e => e.from).map(e => { const o = {from: e.from, name: e.name.trim() || EV_NAME[e.type], type: e.type}; if (e.to && e.to !== e.from) o.to = e.to; return o; });
+  const events = S.events.filter(e => e.from).map(e => { const o = {from: e.from, name: e.name.trim() || (e.type === 'closed' ? '마감' : '작업불가'), type: e.type}; if (e.to && e.to !== e.from) o.to = e.to; return o; });
   return {home, events, items};
 }
 function checkSettings() {

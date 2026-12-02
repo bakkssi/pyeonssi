@@ -1,0 +1,368 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>내 디자인 스킬 사용 설명서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 작업 순서(준비 → 만들기 → 검사 → 마무리)대로 내려가는 카탈로그. 위에는 쓰는 법과 추천 조합, 아래는 검색 가능한 스킬 카드. */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#141820; --muted:#5A6272; --line:#DCE1E8;
+  --accent:#2C47C9; --accent-soft:#E6EBFB; --warn:#9A5B00; --warn-soft:#FBF0DD;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1216; --surface:#181C22; --ink:#E7EAF0; --muted:#9AA2B1; --line:#2A303A;
+  --accent:#93A6FF; --accent-soft:#1E2640; --warn:#F0B866; --warn-soft:#33270F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1216; --surface:#181C22; --ink:#E7EAF0; --muted:#9AA2B1; --line:#2A303A;
+  --accent:#93A6FF; --accent-soft:#1E2640; --warn:#F0B866; --warn-soft:#33270F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.lead{color:var(--muted);max-width:64ch;margin-top:10px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+section{margin-top:44px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.how > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.how b{display:block;margin-bottom:4px}
+.how p{color:var(--muted);font-size:14px}
+.how code{background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px}
+.needs{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.need{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.need .st{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.recipe{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.recipe ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+.recipe li{margin:3px 0}
+.recipe li span{color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-top:44px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.search{width:100%;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.search:focus-visible,.chip:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:thin}
+.chip{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:13px;color:var(--muted);margin-top:8px}
+.cat{margin-top:36px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.cat-head .n{font-size:13px;color:var(--muted)}
+.cat-note{margin-top:6px;color:var(--muted);font-size:14px;max-width:72ch}
+.cat-note.warn{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent);overflow-wrap:anywhere}
+.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:2px 8px;cursor:pointer;white-space:nowrap}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.req{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.desc{font-size:14px}
+.row{font-size:13.5px;display:grid;grid-template-columns:56px 1fr;gap:8px}
+.row > span:first-child{color:var(--muted);font-size:12px;padding-top:2px}
+.say{color:var(--ink)}
+.say::before{content:"“"}.say::after{content:"”"}
+.list{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.item{display:grid;grid-template-columns:minmax(170px,230px) 1fr;gap:4px 16px;padding:10px 16px;border-top:1px solid var(--line);font-size:14px}
+.item:first-child{border-top:0}
+.item .desc span{color:var(--muted)}
+.empty{margin-top:30px;color:var(--muted)}
+footer{margin-top:60px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.item{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">설치된 스킬 안내서 · 2026년 11월 27일 기준</p>
+    <h1>내 디자인 스킬 사용 설명서</h1>
+    <p class="lead">설치한 스킬을 하는 일 기준으로 묶었습니다. 각 스킬마다 이렇게 말하면 되는 예시 문장과, 쓰고 나서 바로 받게 되는 결과를 적었습니다.</p>
+  </header>
+
+  <section>
+    <h2>쓰는 법은 세 가지만 기억하세요</h2>
+    <div class="how">
+      <div><b>1. 이름을 불러서 시키기</b><p>메시지 창에 <code>/impeccable</code>처럼 슬래시와 이름을 쓰거나, 문장 안에 “impeccable로 해줘”라고 이름을 넣으세요. 스킬이 많아서 자동으로 고르게 두는 것보다 확실합니다.</p></div>
+      <div><b>2. 스타일 스킬은 한 번에 하나만</b><p>‘스타일 정하기’ 묶음은 서로 다른 취향을 갖고 있습니다. 두 개를 같이 쓰면 결과가 섞여서 어색해집니다. 하나를 골라 끝까지 쓰세요.</p></div>
+      <div><b>3. 결과는 대화창이나 파일로 나옵니다</b><p>분석과 검사는 대화창에 바로 나오고, 페이지·이미지·문서는 작업 폴더에 파일로 저장됩니다. 파일을 남기려면 작업용 폴더를 먼저 정하고 시작하세요.</p></div>
+    </div>
+    <h3 style="margin-top:22px">미리 준비가 필요한 스킬이 있습니다</h3>
+    <p class="cat-note">카드에 노란 표시가 있으면 아래 준비물이 필요합니다. 준비 전에도 디자인 원칙은 적용되고, 딸린 자동 도구만 돌아가지 않습니다.</p>
+    <div class="needs">
+      <div class="need"><span class="st">아직 없음</span><div><b>Node.js</b> · 브라우저 검사, 슬라이드 PDF 내보내기, 스크린샷 편집기</div></div>
+      <div class="need"><span class="st">아직 없음</span><div><b>Python</b> · 스타일 검색, 글 검사, 아이콘·GIF 만들기</div></div>
+      <div class="need"><span class="st">연결 안 됨</span><div><b>Figma 연결</b> · 피그마 안에서 작업하는 스킬 4개</div></div>
+      <div class="need"><span class="st">필요할 때만</span><div><b>이미지 생성</b> · 로고·브랜드 보드 이미지를 실제로 그리는 기능 (API 키 또는 이미지 생성 도구)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>자주 쓸 조합</h2>
+    <p class="cat-note">처음이라면 아래 순서를 그대로 따라 해 보세요.</p>
+    <div class="recipes">
+      <div class="recipe"><h3>랜딩 페이지 하나 만들기</h3><ol>
+        <li>ui-ux-pro-max <span>업종에 맞는 스타일·색·폰트 정하기</span></li>
+        <li>frontend-design <span>또는 impeccable로 페이지 만들기</span></li>
+        <li>design-auditor <span>100점 만점 점수와 고칠 곳 받기</span></li>
+        <li>humanize-scan <span>문구에 AI 티가 있는지 확인</span></li>
+        <li>web-asset-generator <span>파비콘과 공유 이미지 뽑기</span></li></ol></div>
+      <div class="recipe"><h3>브랜드 아이덴티티 잡기</h3><ol>
+        <li>brainstorming <span>방향 2~3안 비교</span></li>
+        <li>brand <span>목소리, 메시지, 사용 규칙 정리</span></li>
+        <li>color-system · typography-scale <span>색과 글자 규칙</span></li>
+        <li>design <span>로고 시안 (이미지 생성 필요)</span></li>
+        <li>banner-design <span>SNS·광고 배너로 펼쳐보기</span></li></ol></div>
+      <div class="recipe"><h3>잘 만든 사이트 벤치마킹</h3><ol>
+        <li>taste <span>사이트를 숫자로 분해하고 원칙 4개 뽑기</span></li>
+        <li>design-system <span>뽑은 값을 내 토큰으로 정리</span></li>
+        <li>interface-design <span>규칙을 저장해두고 화면마다 같이 쓰기</span></li></ol></div>
+      <div class="recipe"><h3>제안서·발표 자료</h3><ol>
+        <li>frontend-slides <span>웹 슬라이드로 만들기, PPT 변환</span></li>
+        <li>humanize-korean <span>본문을 사람이 쓴 글처럼</span></li>
+        <li>design-rationale <span>왜 이렇게 했는지 근거 문서</span></li></ol></div>
+    </div>
+  </section>
+
+  <div class="bar" role="search">
+    <label for="q" class="eyebrow" style="display:block;margin-bottom:6px">스킬 찾기</label>
+    <input id="q" class="search" type="search" placeholder="이름이나 하고 싶은 일로 찾기 (예: 로고, 점수, 슬라이드)" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <main id="list"></main>
+  <p class="empty" id="empty" hidden>찾는 스킬이 없습니다. 다른 낱말로 찾아보세요.</p>
+
+  <footer>목록은 사용자 스킬 폴더(C:\Users\user\.claude\skills)에 설치된 스킬 기준입니다. 묶음 중 꺼둔 스킬은 C:\Users\user\.claude\skills-disabled에 있습니다. 원래 들어 있던 플러그인 스킬(design:, marketing: 등)은 이 목록에 넣지 않았습니다.</footer>
+</div>
+
+<script>
+const REQ={N:"Node.js 필요",P:"Python 필요",F:"Figma 연결 필요",I:"이미지 생성 필요",K:"API 키 필요",B:"브라우저 자동화 필요",NB:"Node.js·bash 필요"};
+const CATS=[
+ {id:"start",t:"방향 잡기·기획",n:"만들기 전에 무엇을, 누구를 위해 만들지 정합니다."},
+ {id:"style",t:"스타일 정하기",n:"한 번에 하나만 고르세요. 아래 ‘클래식’ 스킬은 이름을 불러야만 작동합니다.",w:1},
+ {id:"brand",t:"브랜드",n:"브랜드의 목소리, 로고, 배너처럼 겉으로 드러나는 것을 다룹니다."},
+ {id:"system",t:"디자인 규칙 만들기",n:"색, 글자, 여백, 컴포넌트 규칙을 정해두고 계속 같은 규칙으로 만들게 합니다."},
+ {id:"principle",t:"디자인 원리로 보기",n:"게슈탈트 법칙 같은 원리 하나를 렌즈 삼아 화면을 보고 고칠 점을 받습니다.",c:1},
+ {id:"make",t:"결과물 만들기",n:"실제로 파일을 뽑는 스킬입니다. 포스터, 슬라이드, 웹 화면, 아이콘, 스토어 이미지."},
+ {id:"motion",t:"차트와 움직임",n:"차트, 버튼 반응, 스크롤 효과 같은 움직임을 다룹니다."},
+ {id:"three",t:"3D와 고급 애니메이션",n:"웹에 3D를 넣는 도구별 설명서입니다. 개발 지식이 있으면 더 잘 씁니다.",c:1},
+ {id:"figma",t:"피그마 안에서 작업",n:"Figma 연결이 필요합니다. 연결하면 정해둔 컴포넌트와 색만 쓰도록 막아줍니다.",w:1},
+ {id:"check",t:"검사하기",n:"만든 것을 점수나 문제 목록으로 받습니다. 넘기기 전에 한 번씩 돌려보세요."},
+ {id:"story",t:"설명하고 설득하기",n:"왜 이렇게 했는지 글과 발표로 정리합니다."},
+ {id:"write",t:"한글 글 다듬기",n:"AI가 쓴 한글에서 번역투와 기계적인 리듬을 찾아 고칩니다. 내용은 바꾸지 않습니다."},
+ {id:"work",t:"일하는 방식 (superpowers)",n:"작업 순서와 습관을 잡아주는 스킬입니다. 대부분 코드 개발용이라 디자인 작업에서는 brainstorming 정도만 쓰게 됩니다.",c:1},
+ {id:"founder",t:"사업 기획 (원래 있던 스킬)",n:"이번에 받은 것은 아니고 원래 설치돼 있던 사업 기획 묶음입니다.",c:1}
+];
+// [이름(부르는 이름), 묶음, 하는 일, 이렇게 말하세요, 바로 받는 결과, 준비물, 출처]
+const S=[
+["brainstorming","start","무엇을 만들지 질문을 하나씩 주고받으며 방향을 먼저 정합니다. 2~3가지 안을 장단점과 함께 비교해 줍니다.","brainstorming으로 카페 브랜드 리뉴얼 방향부터 같이 잡자","질문 몇 개 → 방향 2~3안 비교 → 고른 안을 정리한 설계 문서(.md)","N","superpowers"],
+["ui-ux-pro-max","start","업종이나 서비스 종류를 말하면 어울리는 스타일, 색 조합, 폰트 짝, 차트를 데이터에서 골라 한 번에 정해줍니다.","ui-ux-pro-max로 반려동물 병원 웹사이트 스타일 추천해줘","추천 스타일 이름, 색 코드 묶음, 폰트 짝, 피해야 할 패턴 목록","P","PDF 03"],
+["taste","start","사이트 주소를 주면 실제 브라우저로 열어 색·글자·여백을 재고, 왜 그렇게 생겼는지 원칙으로 정리합니다.","/taste https://linear.app","{도메인}.md 분석 문서 + {도메인}.json 디자인 값(색 hex, 폰트, 간격 px)과 핵심 원칙 4개","B","PDF 15"],
+["design-brief","start","프로젝트의 문제, 제약, 대상, 성공 기준을 한 장으로 정리합니다.","design-brief로 이번 리브랜딩 브리프 써줘","프로젝트 브리프 문서","","designer-skills"],
+["competitive-analysis","start","경쟁 서비스들의 화면 패턴, 기능, 강점과 빈틈을 나란히 비교합니다.","competitive-analysis로 꽃배달 앱 세 곳 비교해줘","비교표 + 우리가 노릴 수 있는 빈틈","","designer-skills"],
+["design-principles","start","팀이 자꾸 부딪히는 선택을 정리해 줄 원칙을 만듭니다.","우리 브랜드 디자인 원칙 5개 만들어줘","원칙 목록과 원칙마다 ‘이럴 땐 이렇게’ 예시","","designer-skills"],
+["north-star-vision","start","몇 년 뒤 제품이 어떤 모습이어야 하는지 큰 그림을 씁니다.","north-star-vision으로 3년 뒤 서비스 모습 정리해줘","비전 문서","","designer-skills"],
+["opportunity-framework","start","아이디어가 많을 때 효과와 수고로 점수를 매겨 우선순위를 정합니다.","이 아이디어 10개 opportunity-framework로 순서 정해줘","점수표와 우선순위 목록","","designer-skills"],
+["information-architecture","start","메뉴 구조, 콘텐츠 계층, 이름 붙이기를 설계합니다.","information-architecture로 쇼핑몰 메뉴 구조 짜줘","사이트맵(구조도)과 메뉴 이름 목록","","designer-skills"],
+["content-strategy","start","어떤 콘텐츠가 필요하고 누가 관리할지 정합니다.","content-strategy로 브랜드 블로그 운영 계획 세워줘","콘텐츠 목록, 구조, 담당자 표","","designer-skills"],
+["experience-map","start","온라인, 매장, 고객센터처럼 여러 접점을 한 장에 지도로 그립니다.","experience-map으로 고객이 우리 브랜드를 만나는 모든 지점 그려줘","접점 지도(단계별 채널과 감정)","","designer-skills"],
+["service-blueprint","start","고객에게 보이는 부분과 뒤에서 직원·시스템이 하는 일을 같이 그립니다.","service-blueprint로 예약부터 방문까지 정리해줘","서비스 청사진 표","","designer-skills"],
+["metrics-definition","start","디자인이 잘됐는지 잴 지표를 정합니다.","metrics-definition으로 리뉴얼 성공 지표 정해줘","지표 목록과 재는 방법","","designer-skills"],
+["business-design","start","디자인 결정을 매출, 경쟁, 가치 같은 사업 언어로 설명합니다.","business-design 관점으로 이 리뉴얼이 왜 필요한지 정리해줘","사업 관점 근거 정리","","designer-skills"],
+["stakeholder-alignment","start","누가 결정하고 누가 의견을 내는지 역할을 정리합니다.","stakeholder-alignment로 이번 프로젝트 역할표 만들어줘","책임 분담표(RACI)와 소통 계획","","designer-skills"],
+
+["frontend-design","style","뻔한 AI 디자인을 피하고, 만들기 전에 분명한 방향을 정한 뒤 화면을 만듭니다.","frontend-design으로 요가원 랜딩 페이지 만들어줘","방향 설명 + 완성된 웹 페이지 코드(HTML)","","PDF 01"],
+["impeccable","style","만들기, 고치기, 검사하기, 다듬기를 다 하는 종합 스킬입니다. 싸구려로 보이는 패턴 목록으로 문제를 잡아냅니다.","impeccable로 이 페이지 audit 해줘 / impeccable로 polish 해줘","검사: 문제 목록과 고칠 방법 · 제작: 페이지 코드","N","PDF 02"],
+["design-taste-frontend","style","회사 웹사이트를 높은 수준으로 만듭니다. 실제 사진을 쓰고, 다 만든 뒤 브라우저로 열어 직접 확인합니다.","design-taste-frontend로 건축사무소 홈페이지 만들어줘","웹사이트 코드 + 실제 사진 + 브라우저 확인 결과","N","PDF 04 · tasteskill"],
+["frontend-design-pro","style","11가지 스타일 중 하나로 화면을 만들고, 히어로 사진 링크나 이미지 생성용 문장까지 같이 줍니다.","frontend-design-pro로 다크 럭셔리 스타일 시계 브랜드 페이지","페이지 코드 + Unsplash/Pexels 사진 링크 또는 이미지 생성용 문장","","PDF 05"],
+["bencium-innovative-ux-designer","style","남들과 다른 시각 언어를 만듭니다. 글자·색·공간만으로 방향 시안 10개를 만들고, 고르면 완성본으로 갑니다.","bencium-innovative-ux-designer로 독립 서점 브랜드 방향 잡아줘","방향 시안 10개(HTML) → 하나 고르면 2라운드 완성본","","PDF 17"],
+["bencium-controlled-ux-designer","style","색, 글자, 배치를 정할 때마다 먼저 물어보고 진행합니다. 안전하게 표준을 지키는 쪽입니다.","bencium-controlled-ux-designer로 회원가입 화면 만들어줘","결정마다 확인 질문 → 승인한 대로 만든 화면","","PDF 17"],
+["interface-design","style","대시보드, 관리자 화면, 설정 화면 전용입니다. 정한 규칙을 파일에 저장해 다음 화면도 같은 규칙으로 만듭니다.","interface-design으로 매출 대시보드 만들어줘","화면 코드 + .interface-design/system.md 규칙 파일","","PDF 08"],
+["modern-web-design","style","요즘 웹디자인 흐름과 구현 패턴을 알려줍니다.","modern-web-design 기준으로 요즘 스타일 정리해줘","트렌드 설명과 적용 예시 코드","","PDF 26"],
+["minimalist-ui","style","클래식 스타일. 따뜻한 무채색, 글자 대비, 평평한 벤토 그리드.","minimalist-ui로 노트 앱 소개 페이지","해당 스타일의 페이지 코드","","tasteskill"],
+["industrial-brutalist-ui","style","클래식 스타일. 딱딱한 기계 느낌, 스위스 타이포, 엄격한 그리드, 극단적인 크기 대비.","industrial-brutalist-ui로 전시 포트폴리오","해당 스타일의 페이지 코드","","tasteskill"],
+["high-end-visual-design","style","클래식 스타일. 차분하고 매끈한 느낌, 넉넉한 여백, 부드러운 움직임.","high-end-visual-design으로 스킨케어 브랜드 페이지","해당 스타일의 페이지 코드","","tasteskill"],
+["gpt-taste","style","클래식 스타일. 배치에 변화를 주고 AIDA 구조와 스크롤 애니메이션을 씁니다.","gpt-taste로 앱 출시 페이지","해당 스타일의 페이지 코드","","tasteskill"],
+["stitch-design-taste","style","구글 Stitch용으로 글자·색·배치 규칙을 엄격하게 적은 문서를 만듭니다.","stitch-design-taste로 우리 서비스 DESIGN.md 써줘","DESIGN.md 규칙 문서","","tasteskill"],
+["design-taste-frontend-v1","style","taste-skill 첫 버전. 예전 결과와 똑같이 맞춰야 할 때만 씁니다.","design-taste-frontend-v1로 만들어줘","v1 방식의 페이지 코드","","tasteskill"],
+["design-taste-frontend-v2-experimental","style","예전 기본 버전. 파격·움직임·밀도를 숫자 다이얼로 조절합니다.","v2-experimental로 파격 8, 움직임 3, 밀도 4로 만들어줘","다이얼 값대로 만든 페이지 코드","","tasteskill"],
+
+["brand","brand","브랜드 목소리, 시각 아이덴티티, 메시지 틀, 일관성 규칙을 정리합니다.","brand 스킬로 우리 카페 브랜드 가이드 만들어줘","브랜드 가이드 문서(톤, 메시지, 사용 규칙)","","ui-ux-pro-max"],
+["design","brand","로고(55가지 스타일), 기업 아이덴티티 50종 목업, 아이콘, 배너, SNS 이미지까지 만드는 종합 스킬입니다.","design 스킬로 베이커리 로고 시안 3개 만들어줘","로고·아이콘 이미지 파일, CIP 목업 (이미지 생성 키가 없으면 시안 설명과 프롬프트까지)","PK","ui-ux-pro-max"],
+["banner-design","brand","SNS, 광고, 웹 히어로, 인쇄용 배너를 여러 아트 디렉션으로 만듭니다.","banner-design으로 인스타 신메뉴 배너 3안","배너 시안 여러 개(HTML, 이미지로 저장 가능)","","ui-ux-pro-max"],
+["brandkit","brand","브랜드 가이드 보드, 로고 시스템, 아이덴티티 덱을 고급스러운 이미지로 만듭니다.","brandkit으로 테크 스타트업 브랜드 보드 만들어줘","브랜드 보드 이미지 (이미지 생성 도구가 없으면 이미지 생성용 문장)","I","tasteskill"],
+["theme-factory","brand","색과 폰트가 미리 짝지어진 테마 10개 중 하나를 골라 씌웁니다. 발표자료, 문서, 웹에 똑같이 쓸 수 있습니다.","theme-factory로 이 보고서에 테마 씌워줘","테마 10개 미리보기 → 고른 테마가 적용된 결과물","","PDF 07"],
+["brand-guidelines","brand","앤트로픽이 자기 브랜드 규칙을 담아 공개한 견본입니다. 그대로 쓰면 앤트로픽 색과 폰트가 적용됩니다.","brand-guidelines를 참고해서 우리 브랜드용 규칙 파일을 만들어줘","앤트로픽 스타일 결과물. 내 브랜드용으로 고쳐 쓰는 견본","","PDF 06"],
+
+["design-system","system","디자인 토큰을 세 단계(기본 값 → 의미 → 컴포넌트)로 정리하고 CSS 변수로 뽑습니다.","design-system으로 우리 서비스 토큰 구조 만들어줘","토큰 표 + CSS 변수 파일 + 컴포넌트 스펙","N","ui-ux-pro-max"],
+["design-token","system","색, 간격, 글자, 그림자 토큰을 이름 규칙과 함께 정합니다.","design-token으로 색과 간격 토큰 정리해줘","토큰 목록과 사용 규칙","","designer-skills"],
+["color-system","system","단계별 색 스케일, 의미별 색(성공·경고 등), 명도 대비 기준을 만듭니다.","color-system으로 메인 컬러 #2C47C9 기준 팔레트 만들어줘","색 단계표(hex), 의미별 색, 대비 점검 결과","","designer-skills"],
+["dark-mode-design","system","이미 있는 밝은 팔레트를 다크 모드로 옮깁니다.","dark-mode-design으로 이 팔레트 다크 버전 만들어줘","다크 모드 색표와 바꾼 이유","","designer-skills"],
+["theming-system","system","여러 브랜드, 다크 모드, 고대비 모드를 하나의 토큰 구조로 묶습니다.","theming-system으로 브랜드 두 개 테마 구조 짜줘","테마 구조도와 토큰 연결표","","designer-skills"],
+["typography-scale","system","글자 크기, 굵기, 줄 간격 단계를 만듭니다.","typography-scale로 본문 16px 기준 글자 단계 만들어줘","글자 단계표(크기·굵기·줄 간격)","","designer-skills"],
+["readable-measure","system","읽기 편한 한 줄 길이를 화면 크기별로 정합니다.","readable-measure로 블로그 본문 폭 정해줘","화면별 한 줄 길이 기준","","designer-skills"],
+["spacing-system","system","기본 단위에서 여백 단계를 만들고 언제 어떤 값을 쓸지 정합니다.","spacing-system으로 8px 기준 여백 규칙 만들어줘","여백 단계표와 사용 규칙","","designer-skills"],
+["layout-grid","system","단 수, 단 사이 간격, 바깥 여백, 화면 크기별 변화를 정합니다.","layout-grid로 12단 그리드 정해줘","그리드 스펙(화면 크기별)","","designer-skills"],
+["responsive-design","system","하나의 디자인이 휴대폰부터 큰 화면까지 맞게 바뀌도록 설계합니다.","responsive-design으로 이 페이지 모바일 버전 정리해줘","화면 크기별 배치 변경안","","designer-skills"],
+["platform-conventions","system","아이폰과 안드로이드가 각각 요구하는 화면 관례를 정리합니다.","platform-conventions로 iOS와 안드로이드 차이 정리해줘","OS별 규칙 비교와 통일할지 여부","","designer-skills"],
+["visual-hierarchy","system","크기, 굵기, 색, 위치로 눈이 원하는 순서대로 가게 만듭니다.","visual-hierarchy로 이 상세 페이지 강약 잡아줘","강조 순서와 구체적인 수정안","","designer-skills"],
+["icon-system","system","아이콘의 격자, 크기, 선 굵기, 이름 규칙을 정합니다.","icon-system으로 아이콘 규칙 만들어줘","아이콘 스펙 문서","","designer-skills"],
+["illustration-style","system","일러스트의 시각 언어와 색 사용 규칙을 정합니다.","illustration-style로 브랜드 일러스트 가이드 써줘","일러스트 스타일 가이드","","designer-skills"],
+["component-spec","system","버튼 같은 컴포넌트 하나의 상태, 변형, 접근성, 사용 규칙을 정리합니다.","component-spec으로 버튼 스펙 써줘","컴포넌트 스펙 문서","","designer-skills"],
+["naming-convention","system","컴포넌트, 토큰, 레이어 이름 규칙을 정합니다.","naming-convention으로 피그마 레이어 이름 규칙 만들어줘","이름 규칙과 예시","","designer-skills"],
+["documentation-template","system","디자인 시스템 문서를 같은 틀로 쓰게 하는 견본을 만듭니다.","documentation-template으로 컴포넌트 문서 틀 만들어줘","재사용할 문서 틀","","designer-skills"],
+["pattern-library","system","반복되는 해결 방식을 ‘문제-해결-예시’로 정리합니다.","pattern-library로 빈 화면 처리 패턴 정리해줘","패턴 문서 한 건","","designer-skills"],
+["motion-system","system","움직임의 길이, 속도 곡선, 움직임 줄이기 설정을 토큰으로 정합니다.","motion-system으로 애니메이션 규칙 만들어줘","움직임 토큰 표","","designer-skills"],
+["design-system-governance","system","여러 팀이 디자인 시스템에 기여하고 버전을 관리하는 규칙을 정합니다.","design-system-governance로 기여 규칙 만들어줘","운영 규칙 문서","","designer-skills"],
+["design-system-adoption","system","만들어둔 디자인 시스템을 팀들이 실제로 쓰게 하는 계획을 세웁니다.","design-system-adoption으로 사용 확산 계획 세워줘","확산 계획과 교육 자료 초안","","designer-skills"],
+["localization-design","system","여러 언어로 낼 때 글자 길이 변화, 오른쪽에서 왼쪽 쓰기, 날짜 형식을 대비합니다.","localization-design으로 영어·일본어 버전 대비해줘","언어별 주의점과 수정안","","designer-skills"],
+
+["law-of-proximity","principle","가까이 있는 것끼리 한 묶음으로 보인다는 원리로 화면을 봅니다.","law-of-proximity로 이 폼 묶음 봐줘","원리 설명 + 이 화면에서 고칠 여백","","designer-skills"],
+["law-of-similarity","principle","색·모양·크기가 같으면 같은 종류로 보인다는 원리입니다.","law-of-similarity로 이 목록 봐줘","원리 설명 + 구체 수정안","","designer-skills"],
+["law-of-common-region","principle","같은 테두리나 배경 안에 있으면 한 묶음으로 보인다는 원리입니다.","law-of-common-region으로 카드 묶음 봐줘","원리 설명 + 구체 수정안","","designer-skills"],
+["law-of-closure","principle","끊긴 모양도 눈이 이어서 본다는 원리. 테두리를 줄여 가볍게 만들 때 씁니다.","law-of-closure로 테두리 줄일 곳 찾아줘","원리 설명 + 구체 수정안","","designer-skills"],
+["law-of-continuity","principle","눈이 정렬선과 이어진 흐름을 따라간다는 원리입니다.","law-of-continuity로 단계 표시 봐줘","원리 설명 + 구체 수정안","","designer-skills"],
+["law-of-figure-ground","principle","무엇이 앞이고 무엇이 배경인지 분명하게 하는 원리. 팝업과 겹침에 씁니다.","law-of-figure-ground로 팝업 봐줘","원리 설명 + 구체 수정안","","designer-skills"],
+["von-restorff-effect","principle","혼자 다른 것이 기억에 남는다는 원리. 꼭 눌러야 할 버튼 하나를 살릴 때 씁니다.","von-restorff-effect로 구매 버튼 살려줘","원리 설명 + 구체 수정안","","designer-skills"],
+["aesthetic-usability","principle","보기 좋은 화면을 더 쓰기 쉽다고 느낀다는 원리. 다듬는 작업의 근거로 씁니다.","aesthetic-usability로 이 리뉴얼이 왜 필요한지 설명해줘","원리 설명 + 근거 문장","","designer-skills"],
+
+["canvas-design","make","왜 이렇게 만드는지 디자인 철학을 먼저 글로 쓰고, 그 논리대로 포스터나 그림을 만듭니다.","canvas-design으로 재즈 페스티벌 포스터 만들어줘","디자인 철학 글 + 포스터 PNG 또는 PDF 파일","P","PDF 18"],
+["algorithmic-art","make","코드로 무늬와 질감을 만듭니다. 숫자 하나를 바꾸면 같은 느낌의 다른 무늬가 나옵니다.","algorithmic-art로 바다 느낌 배경 무늬 만들어줘","브라우저에서 여는 HTML. 슬라이더와 시드 값으로 무늬를 바꿔가며 저장","","PDF 19"],
+["web-artifacts-builder","make","React로 실제로 눌러볼 수 있는 웹 화면을 파일 하나로 만듭니다.","web-artifacts-builder로 예약 화면 시안 만들어줘","클릭되는 단일 HTML 파일","NB","PDF 20"],
+["playground","make","버튼과 슬라이더를 돌려가며 바로 결과를 보는 실험 화면을 만듭니다. 마음에 드는 설정을 문장으로 복사할 수 있습니다.","playground로 버튼 모서리·그림자 실험 화면 만들어줘","슬라이더가 달린 HTML 한 장 + 복사용 설정 문장","","PDF 21"],
+["frontend-slides","make","움직임이 들어간 웹 슬라이드를 만들거나 파워포인트를 웹 슬라이드로 바꿉니다.","frontend-slides로 이 PPT 웹 슬라이드로 바꿔줘","링크로 보낼 수 있는 HTML 슬라이드 (PDF로 내보내기는 Node.js 필요)","N","PDF 22"],
+["slides","make","전략적인 흐름과 차트(Chart.js)를 갖춘 HTML 발표 자료를 만듭니다.","slides로 분기 브랜드 성과 발표 10장","HTML 발표 자료","","ui-ux-pro-max"],
+["ui-styling","make","shadcn/ui와 Tailwind로 접근성을 갖춘 화면을 만들고, 포스터 같은 캔버스 디자인도 합니다.","ui-styling으로 설정 화면 만들어줘","화면 코드","P","ui-ux-pro-max"],
+["imagegen-frontend-web","make","웹사이트 디자인 참고 이미지를 섹션마다 한 장씩 만듭니다. 개발자가 보고 그대로 만들 수 있는 수준입니다.","imagegen-frontend-web으로 랜딩 페이지 시안 이미지 만들어줘","섹션별 가로 이미지 여러 장 (도구가 없으면 섹션별 이미지 생성용 문장)","I","tasteskill"],
+["imagegen-frontend-mobile","make","휴대폰 목업 안에 앱 화면 시안 이미지를 만듭니다. 코드는 만들지 않습니다.","imagegen-frontend-mobile로 운동 앱 화면 3장","휴대폰 목업 이미지 여러 장 (도구가 없으면 이미지 생성용 문장)","I","tasteskill"],
+["image-to-code","make","디자인 이미지를 먼저 만들고 분석한 뒤 그대로 웹사이트 코드로 옮깁니다. 원래 Codex용입니다.","image-to-code로 포트폴리오 사이트 만들어줘","섹션별 디자인 이미지 → 이미지와 똑같이 맞춘 코드","I","tasteskill"],
+["web-asset-generator","make","로고 하나로 파비콘, 앱 아이콘, SNS 공유 이미지를 규격에 맞게 한 번에 뽑습니다.","web-asset-generator로 이 로고에서 파비콘이랑 공유 이미지 뽑아줘","크기별 PNG·ICO 파일 묶음 + 사이트에 붙일 HTML 태그","P","PDF 27"],
+["slack-gif-creator","make","슬랙 규격(이모지 128px, 메시지 480px)에 맞는 움직이는 GIF를 만듭니다.","slack-gif-creator로 로고가 튀어 오르는 이모지 GIF","규격에 맞춘 GIF 파일","P","PDF 28"],
+["app-store-screenshots","make","앱스토어·구글플레이 소개 이미지를 휴대폰 목업 안에 넣어 규격별로 뽑습니다.","app-store-screenshots로 우리 앱 스토어 이미지 만들어줘","스크린샷 편집 프로젝트(Next.js) → 규격별 PNG","N","PDF 29"],
+["liquid-glass-design","make","아이폰 iOS 26의 유리 같은 디자인을 SwiftUI 코드로 만듭니다.","liquid-glass-design으로 리퀴드 글래스 탭바 만들어줘","SwiftUI·UIKit 코드 (아이폰 앱 전용)","","PDF 30"],
+["image-enhancer","make","스크린샷이나 저해상도 이미지를 더 크고 선명하게 다듬습니다. 원본은 따로 남겨둡니다.","image-enhancer로 이 스크린샷 선명하게 해줘","개선된 이미지 파일(-enhanced) + 원본 백업","P","aitmpl"],
+["interactive-portfolio","make","작업물을 보여주고 의뢰로 이어지게 하는 포트폴리오 사이트를 기획하고 만듭니다. 30초 안에 누구인지, 무엇을 하는지 보이게 짭니다.","interactive-portfolio로 내 그래픽 작업 포트폴리오 사이트 만들어줘","섹션 구성안과 케이스 스터디 틀 → 사이트 코드","","aitmpl"],
+
+["remotion","motion","React 코드로 모션 그래픽 영상을 만듭니다. 글자 애니메이션, 움직이는 차트, 자막, 장면 전환을 넣어 MP4로 뽑습니다.","remotion으로 브랜드 로고가 등장하는 5초 인트로 만들어줘","영상 프로젝트 코드 → 미리보기(Remotion Studio) → MP4 파일","N","aitmpl"],
+["d3-viz","motion","d3.js로 움직이고 눌러지는 맞춤 차트를 만듭니다. 폴더 이름은 d3js-visualization입니다.","d3-viz로 월별 방문자 인터랙티브 차트 만들어줘","차트 코드(HTML). 마우스를 올리면 값이 보이는 차트","","PDF 24"],
+["data-visualization","motion","어떤 차트를 쓸지, 축과 라벨을 어떻게 할지 정합니다.","data-visualization으로 이 데이터에 맞는 차트 골라줘","추천 차트 종류와 이유, 표현 스펙","","designer-skills"],
+["emil-design-eng","motion","버튼 눌림, 팝오버, 툴팁, 전환 같은 작은 움직임을 프로 수준으로 다듬습니다.","emil-design-eng 기준으로 이 메뉴 열림 움직임 다듬어줘","수정한 코드와 이렇게 바꾼 이유","","PDF 25"],
+["gsap-scrolltrigger","motion","스크롤에 맞춰 움직이는 효과(고정, 패럴랙스)를 GSAP으로 만듭니다.","gsap-scrolltrigger로 스크롤하면 제품이 돌아가는 섹션","애니메이션 코드","","PDF 26"],
+["motion-framer","motion","React용 Motion 라이브러리로 부드러운 화면 전환과 제스처를 만듭니다.","motion-framer로 카드 펼침 애니메이션","애니메이션 코드","","PDF 26"],
+["animejs","motion","타임라인과 SVG 모양 변형 애니메이션을 만듭니다.","animejs로 로고 그려지는 애니메이션","애니메이션 코드","","PDF 26"],
+["react-spring-physics","motion","용수철처럼 자연스러운 물리 기반 움직임을 만듭니다.","react-spring-physics로 드래그 카드","애니메이션 코드","","PDF 26"],
+["lottie-animations","motion","애프터이펙트에서 만든 애니메이션(JSON)을 웹에 넣습니다.","lottie-animations로 로딩 애니메이션 넣어줘","삽입 코드","","PDF 26"],
+["rive-interactive","motion","상태에 따라 바뀌는 인터랙티브 벡터 애니메이션을 웹에 연결합니다.","rive-interactive로 좋아요 버튼 애니메이션","연결 코드","","PDF 26"],
+["scroll-reveal-libraries","motion","스크롤하면 나타나는 간단한 효과를 넣습니다.","scroll-reveal-libraries로 섹션 나타나는 효과","효과 코드","","PDF 26"],
+["barba-js","motion","페이지를 넘길 때 부드러운 전환 효과를 만듭니다.","barba-js로 페이지 전환 효과","전환 코드","","PDF 26"],
+["locomotive-scroll","motion","부드러운 스크롤과 패럴랙스 효과를 만듭니다.","locomotive-scroll로 부드러운 스크롤","스크롤 코드","","PDF 26"],
+["animated-component-libraries","motion","미리 만들어진 애니메이션 컴포넌트(Magic UI, React Bits)를 골라 씁니다.","animated-component-libraries로 히어로에 쓸 효과 추천해줘","추천 컴포넌트와 설치·사용 코드","","PDF 26"],
+
+["threejs-webgl","three","Three.js로 웹에 3D 장면을 만듭니다.","threejs-webgl로 돌아가는 3D 제품 보기","3D 장면 코드","","PDF 26"],
+["react-three-fiber","three","React 안에서 Three.js 3D를 컴포넌트로 만듭니다.","","3D 컴포넌트 코드","","PDF 26"],
+["babylonjs-engine","three","Babylon.js로 게임 수준의 3D를 만듭니다.","","3D 장면 코드","","PDF 26"],
+["playcanvas-engine","three","가벼운 3D 게임 엔진 PlayCanvas를 씁니다.","","3D 장면 코드","","PDF 26"],
+["aframe-webxr","three","HTML 태그로 VR·AR·360도 화면을 만듭니다.","","VR/AR 장면 코드","","PDF 26"],
+["pixijs-2d","three","빠른 2D 그래픽, 파티클, 캔버스 효과를 만듭니다.","","2D 그래픽 코드","","PDF 26"],
+["lightweight-3d-effects","three","무거운 도구 없이 가짜 3D, 기울어지는 카드, 움직이는 배경을 넣습니다.","","효과 코드","","PDF 26"],
+["spline-interactive","three","코드 없이 만드는 3D 도구 Spline 결과물을 웹에 넣습니다.","","삽입 코드","","PDF 26"],
+["blender-web-pipeline","three","블렌더 3D 모델을 웹용으로 내보내고 가볍게 만듭니다.","","내보내기 설정과 스크립트","P","PDF 26"],
+["substance-3d-texturing","three","Substance 3D로 만든 재질을 웹·게임용으로 내보냅니다.","","재질 내보내기 설정","","PDF 26"],
+["web3d-integration-patterns","three","3D와 애니메이션 도구 여러 개를 함께 쓰는 구조를 잡습니다.","","구조 설계와 연결 코드","","PDF 26"],
+
+["figma-preflight","figma","피그마 작업 시작 전에 연결 상태, 연결된 라이브러리, 색·글자 스타일 목록을 점검합니다.","피그마 파일 링크와 함께: preflight 해줘","점검 결과와 쓸 수 있는 스타일·변수 목록","F","PDF 09"],
+["component-rules","figma","피그마에서 요소를 만들 때 라이브러리 컴포넌트를 먼저 찾아 쓰고, 오토 레이아웃과 이름을 바르게 붙입니다.","피그마에 상품 카드 만들어줘","라이브러리 기반으로 만든 피그마 요소","F","PDF 09"],
+["figma-style-binding","figma","색, 글자, 간격을 아무 숫자로 넣지 못하게 막고 스타일·변수에만 연결합니다.","이 프레임 색과 간격 스타일에 연결해줘","스타일에 연결된 요소 + 확인 결과","F","PDF 09"],
+["reference-interpreter","figma","스크린샷·이미지·URL을 주면 그 느낌을 디자인 시스템 값으로 옮긴 브리프를 만듭니다.","이 스크린샷 해석해서 브리프 만들어줘","구조화된 디자인 브리프. 확인을 받은 뒤 다음 단계로","","PDF 09"],
+
+["design-auditor","check","글자, 색, 여백, 접근성 등 19가지 규칙으로 검사해 100점 만점으로 점수를 냅니다. 한국어로 보고합니다.","design-auditor로 이 페이지 점수 매겨줘","총점(100점 만점) + 항목별 감점 이유 + 고치기 전후 코드","","PDF 12"],
+["web-design-guidelines","check","버셀의 웹 화면 규칙 100여 개로 접근성, 속도, 편의성을 검사합니다. 예쁜지는 보지 않습니다.","web-design-guidelines로 이 코드 검사해줘","‘파일:줄’ 형식의 문제 목록","","PDF 10"],
+["ux-heuristics","check","사용성 검사에서 가장 유명한 닐슨의 10가지 기준으로 화면을 보고, 문제마다 심각도를 매깁니다.","ux-heuristics로 결제 화면 봐줘","기준별 문제 목록 + 심각도 + 고칠 순서","","PDF 14"],
+["ui-refactor","check","‘Refactoring UI’ 책의 기준으로 뭔가 아쉬운 이유를 찾아 고칩니다.","ui-refactor로 이 화면 더 좋아 보이게 해줘","아쉬운 점과 이유 + 수정 코드","","PDF 13"],
+["accessibility-audit","check","웹 접근성 기준(WCAG)으로 검사하고 심각도와 고칠 방법을 줍니다.","accessibility-audit 돌려줘","접근성 문제 목록과 해결 방법","","designer-skills"],
+["design-token-audit","check","토큰을 안 쓰고 숫자를 직접 넣은 곳이나 규칙에서 벗어난 곳을 찾습니다.","design-token-audit으로 하드코딩된 색 찾아줘","벗어난 곳 목록과 바꿀 토큰","","designer-skills"],
+["critique-visual-hierarchy","check","눈이 어디부터 가는지, 강조가 맞는 곳에 있는지 비평합니다.","critique-visual-hierarchy로 이 화면 봐줘","문제점과 수정 제안","","designer-skills"],
+["critique-typography","check","글자 크기 단계, 읽기 편한지, 일관성을 비평합니다.","critique-typography로 봐줘","문제점과 수정 제안","","designer-skills"],
+["critique-color","check","명도 대비, 팔레트 조화, 색의 의미를 비평합니다.","critique-color로 봐줘","대비 수치와 수정 제안","","designer-skills"],
+["critique-composition","check","균형, 여백, 리듬, 묶음을 비평합니다.","critique-composition으로 봐줘","문제점과 수정 제안","","designer-skills"],
+["critique-information-density","check","한 화면에 정보가 너무 많은지, 우선순위가 맞는지 비평합니다.","critique-information-density로 봐줘","덜어낼 것과 접어둘 것 제안","","designer-skills"],
+["critique-affordance","check","눌러야 할 것이 눌러볼 만하게 보이는지 비평합니다.","critique-affordance로 봐줘","문제점과 수정 제안","","designer-skills"],
+["critique-brand-consistency","check","mood.md, voice.md, tokens.md 같은 브랜드 파일 기준으로 화면이 맞는지 봅니다.","critique-brand-consistency로 브랜드 규칙 지켰는지 봐줘","규칙에서 벗어난 곳 목록 (브랜드 파일이 있어야 함)","","designer-skills"],
+
+["design-rationale","story","디자인 결정을 사용자 필요, 사업 목표, 원칙과 연결해 글로 설명합니다.","design-rationale로 왜 이 색을 골랐는지 정리해줘","근거 문서","","designer-skills"],
+["presentation-deck","story","특정 청중과 결정을 위한 디자인 발표 구성을 짭니다.","presentation-deck으로 대표님 보고용 구성 짜줘","장별 구성안과 핵심 메시지","","designer-skills"],
+["case-study","story","포트폴리오용 프로젝트 이야기를 과정과 성과 중심으로 씁니다.","case-study로 이번 리브랜딩 포트폴리오 글 써줘","케이스 스터디 원고","","designer-skills"],
+["design-negotiation","story","일정, 범위, 품질을 두고 상대를 설득할 근거와 말을 준비합니다.","design-negotiation으로 클라이언트 수정 요청 대응 준비해줘","설득 포인트와 대화 예시","","designer-skills"],
+["ux-writing","story","버튼 문구, 오류 메시지, 빈 화면 문구 같은 화면 속 글을 씁니다.","ux-writing으로 결제 실패 메시지 써줘","문구 후보와 고른 이유","","designer-skills"],
+
+["humanize-scan","write","글에 AI 티가 얼마나 있는지 빠르게 재고, 고치면 어떻게 되는지 몇 문장만 견본으로 보여줍니다.","/humanize-scan 하고 글 붙여넣기","AI 티 정도 + 고친 견본 몇 문장 (파일 없이 대화창에서 끝)","","im-not-ai"],
+["humanize-korean","write","번역투, 영어 인용 과다, 접속사 남발 등 85가지 AI 티 패턴을 찾아 내용은 그대로 두고 문체만 고칩니다.","/humanize-korean 하고 글 붙여넣기","윤문된 전체 글 + 무엇을 고쳤는지 요약","P","im-not-ai"],
+["humanize","write","humanize-korean을 짧게 부르는 이름입니다. 글 상태에 따라 가볍게 또는 꼼꼼하게 처리합니다.","/humanize","윤문된 전체 글","P","im-not-ai"],
+["humanize-redo","write","방금 윤문한 결과를 한 번 더 다듬습니다. 특정 문단이나 강도만 고를 수도 있습니다.","/humanize-redo 셋째 문단만 더 자연스럽게","2차로 다듬은 글","P","im-not-ai"],
+
+["writing-plans","work","여러 단계 작업을 하기 전에 단계별 계획을 씁니다.","","계획 문서","","superpowers"],
+["executing-plans","work","써둔 계획을 순서대로 실행합니다.","","단계별 실행과 진행 보고","","superpowers"],
+["verification-before-completion","work","다 됐다고 말하기 전에 실제로 확인하게 합니다.","","확인 결과를 근거로 한 완료 보고","","superpowers"],
+["systematic-debugging","work","문제가 생기면 원인부터 차례로 찾게 합니다.","","원인 분석과 수정","","superpowers"],
+["test-driven-development","work","코드를 쓰기 전에 테스트부터 씁니다. 개발용.","","테스트와 코드","","superpowers"],
+["requesting-code-review","work","작업을 마치고 코드 검토를 요청합니다. 개발용.","","검토 결과","","superpowers"],
+["receiving-code-review","work","받은 검토 의견을 무작정 따르지 않고 따져본 뒤 반영합니다. 개발용.","","반영 여부 판단과 수정","","superpowers"],
+["subagent-driven-development","work","계획의 독립된 일들을 보조 에이전트에게 나눠 맡깁니다.","","나눠서 처리한 결과","","superpowers"],
+["dispatching-parallel-agents","work","서로 상관없는 일 여러 개를 동시에 처리합니다.","","동시에 처리한 결과","","superpowers"],
+["using-git-worktrees","work","작업을 분리된 작업 공간에서 하게 합니다. 개발용.","","분리된 작업 공간","","superpowers"],
+["finishing-a-development-branch","work","개발을 마치고 합칠지, 정리할지 정합니다. 개발용.","","마무리 선택지","","superpowers"],
+["using-superpowers","work","superpowers 스킬들을 찾아 쓰는 기본 규칙입니다.","","스킬 사용 규칙 적용","","superpowers"],
+["writing-skills","work","새 스킬을 만들거나 고칩니다.","","SKILL.md 파일","","superpowers"],
+["diagnosing-superpowers","work","superpowers 작업이 잘못됐을 때 원인을 찾습니다.","","진단 보고","","superpowers"],
+
+["founder-board","founder","사업 아이디어를 세 명의 이사회 관점으로 평가합니다.","","점수, 위험, 투자 여부 투표","","기본"],
+["founder-competitors","founder","경쟁자와 그들이 놓친 빈틈을 찾습니다.","","경쟁 지도와 빈틈","","기본"],
+["founder-consumer","founder","가상의 구매자 100명에게 아이디어를 보여주고 반응을 봅니다.","","세그먼트별 구매율과 거절 이유","","기본"],
+["founder-pricing","founder","구매자가 실제로 낼 가격을 찾습니다.","","추천 가격과 가격 단계","","기본"],
+["founder-offer","founder","거절하기 힘든 제안 구성을 만듭니다.","","제안 구성안","","기본"],
+["founder-cfo","founder","단위당 이익, 손익분기, 첫해 숫자를 계산합니다.","","수익성 계산표","","기본"],
+["founder-brand","founder","이름, 목소리, 한 줄 약속, 태그라인, 겉모습 방향을 정합니다.","","브랜드 기본안","","기본"],
+["founder-marketing","founder","포지셔닝, 채널, 30일 캠페인을 짭니다.","","마케팅 계획","","기본"],
+["founder-ops","founder","공급처, 인력, 일과 순서, 허가를 정리합니다.","","운영 계획","","기본"],
+["founder-launch","founder","작은 실험부터 오픈까지 날짜별 계획을 세웁니다.","","출시 계획","","기본"],
+["founder-plan","founder","위 결과를 모아 사업계획서 한 권으로 만듭니다.","","사업계획서와 한 장 요약","","기본"]
+];
+
+const listEl=document.getElementById("list"),chipsEl=document.getElementById("chips"),q=document.getElementById("q"),countEl=document.getElementById("count"),emptyEl=document.getElementById("empty");
+let cur="all";
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function reqTags(r){if(!r)return"";const ks=r==="NB"?["NB"]:r.split("");return ks.map(k=>`<span class="tag req">${REQ[k]}</span>`).join("")}
+function copyBtn(n){return `<button class="copy" type="button" data-n="${esc(n)}" aria-label="/${esc(n)} 복사">/${esc(n)} 복사</button>`}
+function card(s){const[n,,d,say,res,r,src]=s;return `<article class="card"><div class="top"><span class="name">${esc(n)}</span>${copyBtn(n)}</div><div class="tags"><span class="tag">${esc(src)}</span>${reqTags(r)}</div><p class="desc">${esc(d)}</p>${say?`<div class="row"><span>말하기</span><span class="say">${esc(say)}</span></div>`:""}<div class="row"><span>결과</span><span>${esc(res)}</span></div></article>`}
+function item(s){const[n,,d,,res,r,src]=s;return `<div class="item"><div><span class="name">${esc(n)}</span><div class="tags" style="margin-top:4px"><span class="tag">${esc(src)}</span>${reqTags(r)}</div></div><p class="desc">${esc(d)} <span>→ ${esc(res)}</span></p></div>`}
+function render(){
+  const term=q.value.trim().toLowerCase();let total=0,html="";
+  for(const c of CATS){
+    if(cur!=="all"&&cur!==c.id)continue;
+    const rows=S.filter(s=>s[1]===c.id&&(!term||(s[0]+" "+s[2]+" "+s[3]+" "+s[4]).toLowerCase().includes(term)));
+    if(!rows.length)continue;total+=rows.length;
+    html+=`<section class="cat" id="c-${c.id}"><div class="cat-head"><h2>${c.t}</h2><span class="n">${rows.length}개</span></div><p class="cat-note${c.w?" warn":""}">${c.n}</p>`+(c.c?`<div class="list">${rows.map(item).join("")}</div>`:`<div class="grid">${rows.map(card).join("")}</div>`)+`</section>`;
+  }
+  listEl.innerHTML=html;emptyEl.hidden=total>0;
+  countEl.textContent=term||cur!=="all"?`${total}개 표시 중 · 전체 ${S.length}개`:`전체 ${S.length}개`;
+}
+chipsEl.innerHTML=[`<button class="chip" type="button" data-c="all" aria-pressed="true">전체</button>`].concat(CATS.map(c=>`<button class="chip" type="button" data-c="${c.id}" aria-pressed="false">${c.t}</button>`)).join("");
+chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render()});
+q.addEventListener("input",render);
+listEl.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;const t="/"+b.dataset.n;
+  try{await navigator.clipboard.writeText(t);b.textContent="복사됨"}catch(_){const r=document.createRange();r.selectNodeContents(b.closest(".card").querySelector(".name"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="선택됨"}
+  setTimeout(()=>{b.textContent=t+" 복사"},1400)});
+render();
+</script>
+
+</body></html>
