@@ -809,11 +809,18 @@ $('cal-thanks').innerHTML = `${esc(C.hint)}<br>${esc(C.footer)}`;
 $('cal-legend').innerHTML = Object.keys(TYPES).map(k =>
   `<div class="legend-item"><div class="legend-dot" style="${TYPES[k].dot}"></div><span class="legend-label">${TYPES[k].label}</span></div>`).join('');
 
+/* 마감 · 작업불가 표시가 없는 오늘 이후 날짜는 자동으로 '작업 가능'으로 보여줘요 */
+function dayEvents(key){
+  const evs = evMap[key] || [];
+  const tKey = mk(today.getFullYear(), today.getMonth(), today.getDate());
+  if (key < tKey || evs.some(e => e.type === 'closed' || e.type === 'holiday' || e.type === 'open')) return evs;
+  return evs.concat({name: '작업 가능', type: 'open'});
+}
 function renderDetail(){
   const box = $('cal-detail');
   if (!selKey) { box.innerHTML = esc(C.hint); return; }
   const [y, m, d] = selKey.split('-').map(Number);
-  const evs = evMap[selKey] || [];
+  const evs = dayEvents(selKey);
   box.innerHTML = `<b>${m}월 ${d}일</b>` + (evs.length
     ? evs.map(e => `<span class="tag ${e.type}">${esc(e.name)}</span>`).join('')
     : '등록된 일정이 없어요');
@@ -834,7 +841,7 @@ function renderCal(){
     const cell = document.createElement('div');
     cell.className = 'day-cell' + (isToday ? ' today' : '') + (dow === 0 ? ' sunday' : '') + (dow === 6 ? ' saturday' : '') + (key === selKey ? ' sel' : '');
     cell.innerHTML = `<div class="day-num">${d}</div><div class="tags">` +
-      (evMap[key] || []).map(e => `<div class="tag ${e.type}">${esc(e.name)}</div>`).join('') + '</div>';
+      dayEvents(key).map(e => `<div class="tag ${e.type}">${esc(e.name)}</div>`).join('') + '</div>';
     cell.onclick = () => { selKey = key; renderCal(); renderDetail(); };
     grid.appendChild(cell);
   }
