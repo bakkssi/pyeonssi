@@ -130,11 +130,66 @@ input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;w
 input[type=checkbox]::after{content:"";position:absolute;left:5.5px;top:2.5px;width:4px;height:8px;border:solid #ef94bc;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
 input[type=checkbox]:checked::after{opacity:1}
 
+/* ===== 리포트 탭 ===== */
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;gap:6px}
+.seg button{font-family:var(--pix);font-size:13px;padding:9px 14px;border:1.5px solid var(--p3);border-radius:4px;background:#fff;color:#6b5d65;cursor:pointer;line-height:1.2}
+.seg button:hover{background:var(--p5)}
+.seg button[aria-pressed=true]{background:#2a2a2a;border-color:#2a2a2a;color:#fff}
+.seg button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.card{border:1.5px solid var(--p3);border-radius:6px;background:#fff;padding:16px 18px;min-width:0}
+.kpi .l{font-size:13px;color:#6b5d65}
+.kpi .v{font-family:var(--pix);font-size:26px;line-height:1.3;color:#2a2a2a;margin:4px 0 2px}
+.kpi .d{font-size:12px;color:#6b5d65}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0;color:#2a2a2a}
+.card h3::before{color:var(--p2)}
+.card .s{font-size:13px;color:#6b5d65;margin:2px 0 14px}
+.card svg{display:block;width:100%;overflow:visible}
+.card svg text{font-family:'Paperozi',sans-serif;font-size:12px;fill:#6b5d65}
+.card svg text.val{fill:#2a2a2a;font-weight:700}
+.hb{display:grid;gap:13px}
+.hb .t{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#2a2a2a;margin-bottom:5px}
+.hb .t b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hb .tr{height:10px;background:var(--p4);border-radius:0 4px 4px 0}
+.hb .tr i{display:block;height:100%;background:var(--p2);border-radius:0 4px 4px 0}
+.hb .n{font-size:12px;color:#6b5d65;margin-top:4px}
+.split{display:flex;gap:2px;height:28px;margin-bottom:14px}
+.split i{border-radius:4px}
+.key{display:grid;gap:8px;font-size:13px;color:#2a2a2a}
+.key div{display:flex;align-items:center;gap:8px}
+.key i{width:10px;height:10px;border-radius:2px}
+.key b{margin-left:auto}
+.pop{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pop img,.pop video{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:4px;background:var(--p5);display:block}
+.pop .c{font-size:13px;color:#2a2a2a;margin-top:6px;display:flex;justify-content:space-between;gap:6px}
+.find{font-size:14px;color:#2a2a2a;background:var(--p5);border-radius:6px;padding:12px 14px;margin-top:16px}
+details{margin-top:14px;font-size:12px;color:#6b5d65}
+summary{cursor:pointer;width:max-content;padding:4px 0}
+details div{max-height:220px;overflow:auto}
+details table{border-collapse:collapse;width:100%;margin-top:6px}
+details td{border-top:1px solid #f0e6eb;padding:4px 2px;color:#2a2a2a}
+details td:last-child{text-align:right}
+#rp-tip{position:fixed;z-index:9;pointer-events:none;background:#2a2a2a;color:#fff;font-size:12px;line-height:1.5;padding:6px 10px;border-radius:4px;white-space:nowrap}
+@media(max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .card{padding:14px}
+  .kpi .v{font-size:21px}
+  .pop{grid-template-columns:repeat(2,1fr)}
+  .mh-tab{padding:8px 9px}
+  .ctl,.seg{width:100%}
+  .seg button{flex:1;padding:10px 6px}
+}
+#rp-tip[hidden],#pg-report [hidden]{display:none!important}
+
 @media(max-width:760px){
   .mh-wrap{padding-right:0}
   .binder{padding:6px}
   .mh-tabs{position:static;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin:0 6px -2px}
-  .mh-tab{width:auto;padding:8px 12px;border:2px solid var(--frame-line);border-bottom:0;border-radius:8px 8px 0 0}
+  .mh-tab{width:auto;padding:8px 9px;border:2px solid var(--frame-line);border-bottom:0;border-radius:8px 8px 0 0}
   .mh-page{padding:16px 12px 20px}
   .grid2{grid-template-columns:1fr}
   .r-ev{grid-template-columns:1fr 1fr}
@@ -156,6 +211,7 @@ input[type=checkbox]:checked::after{opacity:1}
     <button type="button" class="mh-tab" data-p="sched" disabled>일정</button>
     <button type="button" class="mh-tab" data-p="items" disabled>항목</button>
     <button type="button" class="mh-tab" data-p="works" disabled>작업물</button>
+    <button type="button" class="mh-tab" data-p="report" disabled>리포트</button>
   </nav>
 
   <div class="mh-page">
@@ -198,6 +254,7 @@ input[type=checkbox]:checked::after{opacity:1}
           · <b>일정</b> : 마감 캘린더에 표시할 마감일 · 작업불가일<br>
           · <b>항목</b> : 신청 디자인 항목 이름 · 가격 · 항목을 누르면 열리는 양식 칸<br>
           · <b>작업물</b> : 포트폴리오 이미지 추가 · 삭제<br>
+          · <b>리포트</b> : 방문자 수, 많이 본 작업물, 신청까지 이어진 인원 보기<br>
           고친 뒤 오른쪽 위 <b>GitHub에 저장</b>을 누르면 한 번에 올라가요. 1~2분 뒤 상세페이지에 반영돼요.
         </div>
       </div>
@@ -260,6 +317,29 @@ input[type=checkbox]:checked::after{opacity:1}
       </div>
     </section>
 
+    <!-- ===== 리포트 ===== -->
+    <section class="pg" id="pg-report" hidden>
+      <div class="sec" id="rp-conn" hidden>
+        <h3>구글 시트 연결</h3>
+        <div class="grid2">
+          <div><label for="rp-url">웹 앱 주소</label><input type="text" id="rp-url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false"></div>
+          <div><label for="rp-key">열쇠 (이 브라우저에만 저장돼요)</label><input type="text" id="rp-key" class="masked" placeholder="'열쇠' 시트에 있는 글자" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="rp-go" type="button">연결</button><button class="btn ghost" id="rp-cancel" type="button" hidden>닫기</button></div>
+        <div class="hint" style="margin-top:8px">열쇠는 리포트를 볼 때 쓰는 비밀번호예요. 다른 사람에게 보여주거나 채팅·코드에 붙여넣지 마세요.</div>
+      </div>
+      <div id="rp-main" hidden>
+        <div class="ctl">
+          <div class="seg" id="rp-view"><button type="button" data-v="visit" aria-pressed="true">방문 리포트</button><button type="button" data-v="act" aria-pressed="false">행동 분석</button></div>
+          <div class="seg" id="rp-term"><button type="button" data-n="7" aria-pressed="false">7일</button><button type="button" data-n="30" aria-pressed="true">30일</button><button type="button" data-n="90" aria-pressed="false">90일</button></div>
+        </div>
+      </div>
+      <div class="msg" id="rp-msg" role="status" style="margin:0 0 10px"></div>
+      <div id="rp-out"></div>
+      <div class="row" id="rp-foot" hidden style="margin-top:14px"><button class="btn ghost sm" id="rp-reload" type="button">새로고침</button><button class="btn ghost sm" id="rp-set" type="button">시트 연결 바꾸기</button>
+        <span class="hint">내 방문을 빼려면 작품 주소 뒤에 <b>#pyme</b>를 붙여 한 번 열어 주세요. 브라우저마다 한 번씩이면 돼요.</span></div>
+    </section>
+
     <!-- ===== 포트폴리오 ===== -->
     <section class="pg" id="pg-works" hidden>
       <div class="sec">
@@ -301,6 +381,7 @@ input[type=checkbox]:checked::after{opacity:1}
 </div>
 <datalist id="subs"></datalist>
 
+<div id="rp-tip" hidden></div>
 <script>
 const OWNER = 'bakkssi', REPO = 'pyeonssi';
 const API = 'https://api.github.com';
@@ -428,6 +509,7 @@ function normSettings(s) {
   home.qna = (home.qna || []).map(x => [x[0] || '', x[1] || '']);
   return {
     home,
+    report: {url: String((s.report || {}).url || '')},
     events: (s.events || []).map(e => ({from: e.from || e.date || '', to: e.to || '', name: e.name || '', type: e.type === 'closed' ? 'closed' : 'holiday'})),
     items: (s.items || []).map(i => ({id: ++uid, name: i.name || '', price: i.price == null ? '' : String(i.price),
       options: (i.options || []).map(o => ({name: o.name || o.n || '', price: String(o.price ?? o.p ?? ''), kind: KINDS[o.kind] ? o.kind : ''})),
@@ -685,7 +767,9 @@ function settingsOut() {
   });
   const home = Object.assign({}, S.home, {qna: S.home.qna.filter(([q, a]) => q.trim() || a.trim())});
   const events = S.events.filter(e => e.from).map(e => { const o = {from: e.from, name: e.name.trim() || (e.type === 'closed' ? '마감' : '작업불가'), type: e.type}; if (e.to && e.to !== e.from) o.to = e.to; return o; });
-  return {home, events, items};
+  const out = {home, events, items};
+  if (S.report.url) out.report = {url: S.report.url};   // 방문 기록을 보낼 구글 시트 주소
+  return out;
 }
 function checkSettings() {
   const names = S.items.map(i => i.name.trim()).filter(Boolean);
@@ -862,7 +946,7 @@ $('save').onclick = async () => {
       await commitRetry([]);
     });
     data.items.forEach(i => { i.isNew = false; delete i.blob; });
-    removedImgs = new Set(); setDirty(false);
+    removedImgs = new Set(); setDirty(false);  $('rp-msg').textContent = '';
     renderList();
     setMsg('✓ 저장 완료! 1~2분 뒤 상세페이지를 새로고침(Ctrl+Shift+R)하면 보여요.');
   } catch(e) {
@@ -906,6 +990,131 @@ async function commit(delList) {
   const nc = await gh(repoPath('/git/commits'), {method: 'POST', body: JSON.stringify({message: '상세페이지 관리 페이지에서 업데이트', tree: nt.sha, parents: [baseSha]})});
   await gh(repoPath('/git/refs/heads/' + branch), {method: 'PATCH', body: JSON.stringify({sha: nc.sha})});
 }
+
+/* =====================================================================
+   리포트 : 구글 시트에 쌓인 방문 기록을 그래프로 보여줘요
+   ===================================================================== */
+(() => {
+const pct=(a,b)=>b?Math.round(a/b*100):0, n=x=>(+x||0).toLocaleString('ko-KR'), time=s=>`${Math.floor(s/60)}분 ${s%60}초`;
+const WD=['일','월','화','수','목','금','토'], URL_OK=/^https:\/\/script\.google\.com\/[\w\-./]+\/exec$/;
+const card=(t,s,b,c='')=>`<section class="card ${c}"><h3>${t}</h3><p class="s">${s}</p>${b}</section>`;
+const table=r=>`<details><summary>표로 보기</summary><div tabindex="0"><table>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table></div></details>`;
+const hbar=(r,o={})=>{const m=o.max||Math.max(...r.map(x=>x[1]),1);return `<div class="hb">${r.map(x=>`<div><div class="t"><span>${esc(x[0])}</span><b>${n(x[1])}${o.u||''}</b></div><div class="tr"><i style="width:${x[1]/m*100}%"></i></div>${x[2]?`<div class="n">${x[2]}</div>`:''}</div>`).join('')}</div>`};
+const nice=m=>{const p=10**Math.floor(Math.log10(Math.max(m,4)));return [1,2,4,5,10].map(k=>k*p).find(k=>k>=m)};
+const W=el=>Math.max(el.clientWidth,200);
+function axis(w,h,top){let s='';for(const f of [0,.5,1]){const y=h-24-(h-40)*f;s+=`<line x1="30" x2="${w}" y1="${y}" y2="${y}" stroke="#f0e6eb"/><text x="22" y="${y+4}" text-anchor="end">${n(top*f)}</text>`}return s}
+function line(el,rows){
+  const w=W(el),h=210,top=nice(Math.max(...rows.map(r=>r[1]))),x=i=>40+(w-62)*(rows.length>1?i/(rows.length-1):.5),y=v=>h-24-(h-40)*v/top;
+  const pts=rows.map((r,i)=>`${x(i)},${y(r[1])}`).join(' '),L=rows.length-1,step=Math.ceil(rows.length/(w<500?4:8));
+  const peak=rows.reduce((a,r,i)=>r[1]>rows[a][1]?i:a,0);
+  el.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="날짜별 방문자 수">${axis(w,h,top)}
+   <polygon points="${x(0)},${h-24} ${pts} ${x(L)},${h-24}" fill="#c4527e" opacity=".1"/>
+   <polyline points="${pts}" fill="none" stroke="#c4527e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+   ${rows.map((r,i)=>(L-i)%step?'':`<text x="${x(i)}" y="${h-4}" text-anchor="middle">${r[0]}</text>`).join('')}
+   <text class="val" x="${Math.min(Math.max(x(peak),64),w-40)}" y="${y(rows[peak][1])-9}" text-anchor="middle">최고 ${rows[peak][1]}명</text>
+   <line class="cx" y1="16" y2="${h-24}" stroke="#6b5d65" visibility="hidden"/><circle class="cd" r="5" fill="#c4527e" stroke="#fff" stroke-width="2" visibility="hidden"/></svg>`;
+  const svg=el.firstChild,cx=svg.querySelector('.cx'),cd=svg.querySelector('.cd');
+  svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(L,Math.round((e.clientX-b.left-40)/(w-62)*L)));
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(rows[i][1]));
+    cx.setAttribute('visibility','visible');cd.setAttribute('visibility','visible');tip(e,`${rows[i][0]} · ${rows[i][1]}명`)};
+  svg.onpointerleave=()=>{cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');tip()};
+}
+function cols(el,rows,lab,unit){
+  const w=W(el),h=190,mx=Math.max(...rows.map(r=>r[1]),0),top=nice(mx),bw=(w-36)/rows.length,b=Math.min(24,bw-2);let done=0;
+  el.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="막대 그래프">${axis(w,h,top)}${rows.map((r,i)=>{
+    const H=(h-40)*r[1]/top,X=36+bw*i+(bw-b)/2,Y=h-24-H,q=Math.min(4,H,b/2),hi=mx>0&&r[1]===mx&&!done++;
+    return `<path d="M${X},${h-24}V${Y+q}q0,${-q} ${q},${-q}H${X+b-q}q${q},0 ${q},${q}V${h-24}Z" fill="${hi?'#c4527e':'#efb3cb'}"/>${hi?`<text class="val" x="${X+b/2}" y="${Y-6}" text-anchor="middle">${n(r[1])}</text>`:''}
+    ${lab(i)?`<text x="${X+b/2}" y="${h-4}" text-anchor="middle">${lab(i)}</text>`:''}<rect x="${36+bw*i}" y="0" width="${bw}" height="${h-24}" fill="transparent" data-tip="${esc(r[0])} · ${n(r[1])}${unit}"/>`}).join('')}</svg>`;
+}
+const T=$('rp-tip');
+function tip(e,t){if(!t){T.hidden=true;return}T.textContent=t;T.hidden=false;const w=T.offsetWidth;T.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX-w/2))+'px';T.style.top=Math.max(4,e.clientY-44)+'px'}
+document.addEventListener('pointermove',e=>{const r=e.target.closest&&e.target.closest('[data-tip]');if(r)tip(e,r.dataset.tip);else if(!e.target.closest||!e.target.closest('svg'))tip()});
+document.addEventListener('scroll',()=>tip(),true);
+
+
+const top=(o,k)=>Object.entries(o||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,k);
+const none=t=>`<p class="hint">${t}</p>`;
+/* 유입 주소를 알아보기 쉬운 이름으로 묶어요 */
+function refName(h){
+  if(!h)return '주소로 바로 접속';
+  for(const [re,t] of [[/(^|\.)artmug\./,'아트머그'],[/(^|\.)(x|twitter)\.com$|^t\.co$/,'X (트위터)'],[/chzzk/,'치지직'],[/sooplive|afreecatv/,'SOOP'],[/cafe\.naver/,'네이버 카페'],[/naver\./,'네이버'],[/google\./,'구글'],[/youtube|youtu\.be/,'유튜브'],[/instagram/,'인스타그램'],[/discord/,'디스코드'],[/kakao/,'카카오']])if(re.test(h))return t;
+  return h;
+}
+function refs(o){const m={};Object.entries(o||{}).forEach(([k,v])=>{const t=refName(k);m[t]=(m[t]||0)+v});
+  const a=Object.entries(m).sort((x,y)=>y[1]-x[1]);if(a.length<=6)return a;return [...a.slice(0,5),['그 외',a.slice(5).reduce((s,x)=>s+x[1],0)]]}
+
+let view='visit',term=30,D=null,busy=0,key='';const cache={};const out=$('rp-out');
+try{key=localStorage.getItem('pf_rkey')||''}catch(e){}
+const say=(t,err)=>{const m=$('rp-msg');m.textContent=t;m.className='msg'+(err?' err':'')};
+async function ask(url,k,days){
+  let r;try{r=await fetch(url,{method:'POST',body:JSON.stringify({op:'report',key:k,days})});if(!r.ok)throw 0;r=await r.json()}
+  catch(e){throw new Error('구글 시트에 연결하지 못했어요. 웹 앱 주소가 맞는지, 배포할 때 액세스 권한을 "모든 사용자"로 골랐는지 확인해 주세요.')}
+  if(!r.ok)throw new Error(r.error==='key'?'열쇠가 맞지 않아요. 구글 시트의 "열쇠" 시트에 있는 글자를 다시 붙여넣어 주세요.':r.error==='setup'?'구글 시트에 기록할 자리가 없어요. Apps Script에서 setup을 한 번 실행해 주세요.':'리포트를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  return r;
+}
+const linked=()=>S&&S.report&&URL_OK.test(S.report.url||'')&&key;
+function panel(open){$('rp-conn').hidden=!open;$('rp-cancel').hidden=!linked();$('rp-main').hidden=$('rp-foot').hidden=!linked();if(open)$('rp-url').value=S.report.url||''}
+async function load(force){
+  if(!linked()){out.innerHTML='';panel(true);return}
+  panel(false);
+  if(cache[term]&&!force){D=cache[term];say('');draw();return}
+  const my=++busy,t=term;say('리포트를 불러오는 중... (몇 초 걸려요)');out.style.opacity=.4;
+  try{const r=await ask(S.report.url,key,t);cache[t]=r;if(my!==busy)return;D=r;say('');draw()}
+  catch(e){if(my!==busy)return;D=null;out.innerHTML='';say(e.message,true)}
+  finally{if(my===busy)out.style.opacity=''}
+}
+$('rp-go').onclick=async()=>{
+  const u=$('rp-url').value.trim(),k=$('rp-key').value.trim()||key;
+  if(!URL_OK.test(u)){say('웹 앱 주소를 확인해 주세요. https://script.google.com 으로 시작하고 /exec 로 끝나야 해요.',true);return}
+  if(!k){say('열쇠를 붙여넣어 주세요.',true);return}
+  $('rp-go').disabled=true;say('연결하는 중... (몇 초 걸려요)');
+  try{const r=await ask(u,k,term);key=k;try{localStorage.setItem('pf_rkey',k)}catch(e){}
+    $('rp-key').value='';Object.keys(cache).forEach(x=>delete cache[x]);cache[term]=D=r;
+    const fresh=S.report.url!==u;S.report.url=u;if(fresh)markDirty();
+    panel(false);draw();say(fresh?'✓ 연결됐어요. 오른쪽 위 "GitHub에 저장"을 눌러야 방문 기록이 시작돼요.':'✓ 연결됐어요.')}
+  catch(e){say(e.message,true)}
+  $('rp-go').disabled=false;
+};
+$('rp-set').onclick=()=>{panel(true);$('rp-url').focus()};$('rp-cancel').onclick=()=>{panel(false);say('')};
+$('rp-reload').onclick=()=>{Object.keys(cache).forEach(x=>delete cache[x]);load(true)};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.mh-tab');if(b&&!b.disabled&&b.dataset.p==='report')load()});
+
+function draw(){
+  if(!D)return;const N=D.now,O=D.old,U=N.u;
+  if(!U){out.innerHTML=`<div class="card"><h3>아직 방문 기록이 없어요</h3><p class="s" style="margin:6px 0 0">최근 ${D.days}일 동안 기록된 방문이 없어요. 손님이 상세페이지를 보면 여기에 쌓여요.</p></div>`;return}
+  if(view==='visit'){
+    const diff=(a,b)=>{if(!O||!b)return '비교할 이전 기록이 없어요';const p=Math.round((a-b)/b*100);return p?`이전 ${D.days}일보다 ${Math.abs(p)}% ${p>0?'↑':'↓'}`:`이전 ${D.days}일과 같아요`};
+    const rp=pct(N.re,U),rq=O&&O.u?pct(O.re,O.u):null;
+    const k=[['방문자',n(U)+'명',diff(U,O&&O.u)],['조회수',n(N.pv)+'회',diff(N.pv,O&&O.pv)],
+      ['다시 온 비율',rp+'%',rq===null?'비교할 이전 기록이 없어요':rp===rq?`이전 ${D.days}일과 같아요`:`이전 ${D.days}일보다 ${Math.abs(rp-rq)}%p ${rp>rq?'↑':'↓'}`],
+      ['평균 머문 시간',time(N.sec),O&&O.pv?`이전 ${D.days}일 ${time(O.sec)}`:'비교할 이전 기록이 없어요']];
+    const hours=D.hours.map((v,i)=>[i+'시',v]),wd=[1,2,3,4,5,6,0].map(i=>[WD[i]+'요일',D.week[i]]);
+    out.innerHTML=`<div class="kpis">${k.map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('')}</div><div class="g2">
+      ${card('날짜별 방문자',`최근 ${D.days}일 동안 하루에 몇 명이 왔는지`,`<div id="rp-c1"></div>${table(D.daily.map(r=>[r[0],r[1]+'명']).reverse())}`,'wide')}
+      ${card('시간대별 방문자','언제 많이 들어오는지',`<div id="rp-c2"></div>${table(hours.map(r=>[r[0],n(r[1])+'명']))}`)}
+      ${card('요일별 방문자','요일마다 하루 평균 몇 명인지',`<div id="rp-c3"></div>${table(wd.map(r=>[r[0],r[1]+'명']))}`)}
+      ${card('어디서 왔는지','들어오기 직전에 있던 곳',hbar(refs(D.ref),{u:'명'}))}
+      ${card('처음 온 사람 / 다시 온 사람','같은 브라우저로 또 왔는지',`<div class="split">${U-N.re?`<i style="flex:${U-N.re};background:#c4527e"></i>`:''}${N.re?`<i style="flex:${N.re};background:#2a2a2a"></i>`:''}</div>
+        <div class="key"><div><i style="background:#c4527e"></i>처음 온 사람<b>${n(U-N.re)}명 · ${100-rp}%</b></div><div><i style="background:#2a2a2a"></i>다시 온 사람<b>${n(N.re)}명 · ${rp}%</b></div></div>`)}</div>`;
+    line($('rp-c1'),D.daily);cols($('rp-c2'),hours,i=>i%6?'':i+'시','명');cols($('rp-c3'),wd,i=>wd[i][0][0],'명');
+  }else{
+    const f=['방문','신청서까지 내려옴','신청서 작성 시작','신청 내용 복사','문의창으로 이동'].map((t,i)=>[t,D.step[i]]);
+    const fr=f.map((r,i)=>[r[0],r[1],i&&f[i-1][1]?`앞 단계의 ${pct(r[1],f[i-1][1])}%가 넘어왔어요`:'']);
+    let w=0,low=1;f.forEach((r,i)=>{if(i&&f[i-1][1]&&r[1]/f[i-1][1]<low){low=r[1]/f[i-1][1];w=i}});
+    const secs=['홈·일정','신청서','작업물'],reach=secs.map(k=>[k,pct(D.seen[k]||0,U)]),stay=secs.map(k=>[k,D.stay[k]||0]);
+    const it=top(D.item,6),bt=top(D.btn,6),wk=top(D.work,50).map(([img,c])=>[data.items.find(x=>x.img===img),c]).filter(x=>x[0]).slice(0,6);
+    out.innerHTML=`<div class="g2">
+      ${card('방문에서 신청까지','단계마다 몇 명이 남았는지',hbar(fr,{u:'명',max:U})+(w?`<p class="find">가장 많이 빠지는 곳은 <b>${f[w-1][0]} → ${f[w][0]}</b> 사이예요. 여기서 ${n(f[w-1][1]-f[w][1])}명이 멈췄어요.</p>`:''),'wide')}
+      ${card('어디까지 봤는지','각 구역을 본 방문자 비율',hbar(reach,{u:'%',max:100}))}
+      ${card('구역별 머문 시간','그 구역을 본 사람이 평균 몇 초 있었는지',hbar(stay,{u:'초'}))}
+      ${card('많이 고른 디자인 항목','신청서에서 선택한 사람 수',it.length?hbar(it,{u:'명'}):none('아직 고른 사람이 없어요'))}
+      ${card('많이 누른 버튼','버튼을 누른 사람 수',bt.length?hbar(bt,{u:'명'}):none('아직 누른 버튼이 없어요'))}
+      ${card('많이 본 작업물','크게 보기로 본 횟수',wk.length?`<div class="pop">${wk.map(([x,c])=>`<div>${isVid(x.img)?`<video src="${esc(imgSrc(x))}" muted playsinline preload="metadata"></video>`:`<img src="${esc(imgSrc(x))}" alt="${esc(x.cat)} 작업물" loading="lazy">`}<div class="c"><span>${esc(x.title||x.cat)}</span><b>${n(c)}회</b></div></div>`).join('')}</div>`:none('아직 크게 본 작업물이 없어요'),'wide')}</div>`;
+  }
+}
+for(const [id,fn] of [['rp-view',b=>{view=b.dataset.v;draw()}],['rp-term',b=>{term=+b.dataset.n;load()}]])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)};
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw&&D&&!$('pg-report').hidden){lw=innerWidth;draw()}});
+})();
 
 /* ---------- 설치형 앱 ---------- */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

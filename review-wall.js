@@ -12,13 +12,24 @@
   /* ---------- 상세페이지(index.html) 버전 ----------
      index.html을 고쳐서 올릴 때마다 이 숫자만 1씩 올리면, 아트머그 편집기를 건드리지 않아도
      방문자 브라우저가 예전 상세페이지 대신 새 상세페이지를 불러와요. */
-  var DETAIL_VER = 29;
+  var DETAIL_VER = 30;
   (function () {
     var f = doc.getElementById('my-frame') || doc.querySelector('iframe[src*="bakkssi.github.io/pyeonssi"]');
     if (!f) return;
     var m = f.src.match(/[?&]v=(\d+)/);
     if (!m || +m[1] !== DETAIL_VER) f.src = 'https://bakkssi.github.io/pyeonssi/?v=' + DETAIL_VER;
   })();
+
+  /* ---------- 방문 리포트 : 어디서 왔는지 상세페이지에 알려줘요 ----------
+     상세페이지는 아트머그 안에 끼워져 있어서 유입 경로를 스스로 알 수 없어요. 사이트 이름(예: x.com)만 넘겨요.
+     작품 주소 뒤에 #pyme 를 붙여 한 번 열면, 그 브라우저의 방문은 세지 않아요 (내 방문 빼기). */
+  var pyMe = false;
+  try { if (location.hash === '#pyme') localStorage.setItem('py-me', '1'); pyMe = !!localStorage.getItem('py-me'); } catch (e) {}
+  addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'getRef' || e.origin !== 'https://bakkssi.github.io') return;
+    var host = ''; try { host = new URL(doc.referrer).hostname; } catch (x) {}
+    e.source.postMessage({type: 'ref', ref: host, me: pyMe}, e.origin);
+  });
 
   /* ---------- 아트머그 박스 테두리 다듬기 (후기와 상관없이 항상 적용) ----------
      아트머그 커스텀 코드의 물방울 바인더 테두리(14px)를 반(7px)으로 줄이고, 물방울을 더 연하게 해요.

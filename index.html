@@ -768,6 +768,86 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const starHTML = (n, sm) => Array(n).fill(`<div class="star${sm ? ' sm' : ''}"></div>`).join('');
 const starRows = () => `<div class="footer-row">${starHTML(5)}</div><div class="footer-row">${starHTML(3)}</div>`;
 
+/* ===== 방문 기록 (관리 페이지 '리포트' 탭에서 봐요) =====
+   - 관리 페이지에서 구글 시트 주소를 등록해야만 켜져요 (settings.json 의 report.url)
+   - 이름 · 연락처 · 신청서에 쓴 글은 절대 보내지 않아요. 누른 버튼과 머문 시간만 익명으로 세요
+   - 내 방문 빼기 : 작품 주소 뒤에 #pyme 를 붙여 한 번 열면 그 브라우저는 세지 않아요 */
+const TRACK = (() => {
+  const SECS = {top: '홈·일정', 'sec-form': '신청서', 'sec-portfolio': '작업물'};
+  const id = p => p + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) {} return null; };
+  let url = '', on = false, ready = false, ticks = 0, n = 0, dirty = true, idle = 0, lastPos = '';
+  const d = {op: 'log', v: id('v'), u: '', re: 0, ref: '', st: 1, sec: {}, btn: {}, item: {}, work: {}};
+  const add = (m, k) => { m[k] = (m[k] || 0) + 1; dirty = true; };
+  const step = s => { if (s > d.st) { d.st = s; dirty = true; } };
+  const hostOf = u => { try { return new URL(u).hostname; } catch(e) { return ''; } };
+
+  function send(){
+    if (!on || !ready || !dirty) return;
+    dirty = false; d.n = ++n;
+    const body = JSON.stringify(d);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch(e) {}
+    fetch(url, {method: 'POST', mode: 'no-cors', keepalive: true, body}).catch(() => {});
+  }
+  /* 1초마다 화면에 가장 크게 보이는 구역을 1초씩 더해요 (90초 동안 아무 움직임이 없으면 멈춰요) */
+  const view = {};   // 구역마다 지금 화면에 보이는 높이와 위치
+  const io = new IntersectionObserver(es => es.forEach(e => { view[e.target.id] = [Math.round(e.intersectionRect.height), Math.round(e.intersectionRect.top)]; }));
+  function count(){
+    const k = Object.keys(view).sort((x, y) => view[y][0] - view[x][0])[0];
+    if (!k || view[k][0] <= 40) return;
+    const pos = k + view[k];
+    idle = pos === lastPos ? idle + 1 : 0; lastPos = pos;
+    if (idle > 90) return;
+    add(d.sec, SECS[k]);
+    if (k === 'sec-form') step(2);
+  }
+  function tick(){
+    if (!on || document.hidden) return;
+    ticks++; count();
+    io.disconnect(); Object.keys(SECS).forEach(k => io.observe($(k)));
+    if (parent !== window && !ready) { try { parent.postMessage({type: 'getRef'}, '*'); } catch(e) {} }
+    if (!ready && ticks >= (parent === window ? 3 : 6)) { ready = true; send(); }      // 잠깐 스친 방문은 세지 않아요
+    else if (ready && ticks % 60 === 0) send();
+  }
+  addEventListener('message', e => {
+    const m = e.data || {};
+    if (e.source !== parent || parent === window || m.type !== 'ref') return;
+    if (m.me) { on = false; return; }
+    d.ref = String(m.ref || '').slice(0, 60);
+    if (on && !ready && ticks >= 3) { ready = true; send(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) send(); });
+  addEventListener('pagehide', send);
+  ['pointermove', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { idle = 0; }, {passive: true}));
+  const BTN = {'#p-tabs .ptab': '작업물 분류 탭', '#p-more': '작업물 더보기', '#cal-prev': '달력 이전 달', '#cal-next': '달력 다음 달',
+    '#cal-grid .day-cell:not(.empty)': '달력 날짜 보기', '#f-items .item': '디자인 항목 열기', '#mh-tabs .mh-tab': '옆 탭으로 이동'};
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    for (const s in BTN) if (e.target.closest(s)) add(d.btn, BTN[s]);
+    if (e.target.closest('#f-items .item')) step(3);
+  }, true);
+  $('f').addEventListener('input', () => step(3));
+
+  return {
+    start(u){
+      if (on || !/^https:\/\/script\.google\.com\/[\w\-./]+\/exec$/.test(u || '')) return;
+      if (location.hash === '#pyme') store('py-me', '1');
+      if (store('py-me') || location.protocol === 'file:') return;
+      url = u; on = true;
+      const now = Date.now(), seen = +store('py-seen') || 0;
+      d.u = store('py-u') || id('u'); store('py-u', d.u);
+      d.re = seen && now - seen > 18e5 ? 1 : 0;              // 30분 지나서 또 오면 '다시 온 사람'
+      store('py-seen', now);
+      if (parent === window) d.ref = hostOf(document.referrer);
+      setInterval(tick, 1000);
+    },
+    work(img){ add(d.work, img); add(d.btn, '작업물 크게 보기'); },
+    items(names){ names.forEach(k => { d.item[k] = 1; }); dirty = true; step(3); },
+    copy(){ add(d.btn, '신청 내용 복사하기'); step(4); send(); },
+    qna(){ add(d.btn, '문의창으로 이동'); step(5); send(); }
+  };
+})();
+
 /* 헤더 별 장식 */
 document.querySelectorAll('.star-divider').forEach(el => { el.innerHTML = starHTML(22) + starHTML(5, true); });
 
@@ -989,10 +1069,11 @@ function openLB(idx, y){
   lbIdx = idx; lbY = y; vp = null;
   lb.style.height = docHeight() + 'px';
   lb.hidden = false; showLB(); placeLB();
+  if (shownList[idx]) TRACK.work(shownList[idx].img);
   try { parent.postMessage({type: 'getViewport'}, '*'); } catch(e) {}
 }
 function closeLB(){ lb.hidden = true; lbImg.removeAttribute('src'); stopVid(); }
-function stepLB(d){ const n = lbIdx + d; if (n < 0 || n >= shownList.length) return; lbIdx = n; showLB(); }
+function stepLB(d){ const n = lbIdx + d; if (n < 0 || n >= shownList.length) return; lbIdx = n; showLB(); TRACK.work(shownList[n].img); }
 $('p-grid').addEventListener('click', e => {
   const a = e.target.closest('.pcard'); if (!a) return;
   e.preventDefault();
@@ -1116,7 +1197,7 @@ $('f-edsave').onclick = () => {
   }
   $('f-edfields').querySelectorAll('[data-k]').forEach(el => { const t = el.value.trim(); if (t) vals[el.dataset.k] = t; });
   if (Object.keys(vals).length) items[current] = vals; else delete items[current];
-  if (items[current]) $('f-items').classList.remove('err');
+  if (items[current]) { $('f-items').classList.remove('err'); TRACK.items([current]); }
   closeEditor(); renderItems(); update();
 };
 /* 단일 옵션 수량을 바꾸면 그 옵션이 자동으로 골라져요 */
@@ -1269,7 +1350,7 @@ $('f-copy').onclick = async () => {
   const b = $('f-copy'), old = '신청 내용 복사하기';
   b.textContent = ok ? '문의창에 붙여넣어 주세요' : '복사 실패 · 미리보기를 직접 복사해 주세요';
   clearTimeout(b._t); b._t = setTimeout(() => b.textContent = old, 2800);
-  if (ok) { $('f-goqna').hidden = false; stampCopy(); }
+  if (ok) { $('f-goqna').hidden = false; stampCopy(); TRACK.copy(); }
   $('f-copy-live').textContent = ok ? '신청 내용을 복사했어요. 문의창에 붙여넣어 주세요.' : '복사하지 못했어요. 미리보기를 직접 복사해 주세요.';
 };
 /* 복사하면 버튼 오른쪽에 '복사 완료' 도장이 쿵 찍혀요. 내용을 고치거나 초기화하면 사라져요 */
@@ -1288,7 +1369,7 @@ function unstamp(){ ['f-stamp', 'f-stamp-rp'].forEach(id => $(id).classList.remo
 /* 빠진 칸을 채우면 빨간 표시 지우기 */
 $('f').addEventListener('input', e => { const el = e.target.closest('.err'); if (el) el.classList.remove('err'); });
 /* 아트머그의 '문의 및 답변'으로 이동 (artmug-custom.html 쪽에서 받아서 스크롤해요) */
-$('f-goqna').onclick = () => { try { parent.postMessage({type: 'goQna'}, '*'); } catch(e) {} };
+$('f-goqna').onclick = () => { TRACK.qna(); try { parent.postMessage({type: 'goQna'}, '*'); } catch(e) {} };
 $('f-reset').onclick = () => {
   $('f').reset(); colors = []; items = {}; closeEditor(); clearErr(); $('f-goqna').hidden = true; unstamp();
   renderChips(); renderItems(); markDates(); update();
@@ -1302,6 +1383,7 @@ async function loadSettings(){
   const [a, b] = await Promise.all([getJSON(RAW + 'settings.json?t=' + t, 4000), getJSON('settings.json?v=' + t, 4000)]);
   const s = [a, b].find(x => x && typeof x === 'object');
   if (!s) return;
+  if (s.report) TRACK.start(s.report.url);
   if (s.home) {
     Object.keys(s.home).forEach(k => {
       const v = s.home[k];
